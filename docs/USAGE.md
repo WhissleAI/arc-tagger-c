@@ -21,7 +21,7 @@ macOS: the download script picks `osx-arm64` or `osx-x86_64` (or pass one, e.g. 
 |---|---|---|
 | `HF_REPO` | `WhissleAI/arc-tagger` | Hugging Face repo |
 | `HF_REVISION` | `v0.6.0` | tag, branch or commit |
-| `HF_TOKEN` | | optional (for a private mirror) |
+| `HF_TOKEN` | | needed: the model repo is gated (accept its terms on the model page) |
 | `ARCTAG_FETCH` | `int8` | `int8`, `fp32` or `all` |
 | `ARCTAG_INT8_URL` | | another location for the int8 graph |
 

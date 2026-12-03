@@ -3,7 +3,7 @@
 #   scripts/fetch_model.sh [DEST_DIR]
 # Env:
 #   HF_REPO        default WhissleAI/arc-tagger
-#   HF_TOKEN       optional: sent when set (a private fork or mirror of the repo)
+#   HF_TOKEN       a Hugging Face token of an account that accepted the model repo terms (the repo is gated)
 #   HF_REVISION    default v0.6.0 (a tag, branch or commit of the model repo)
 #   ARCTAG_FETCH   int8 | fp32 | all (default int8, the released graph): which ONNX graphs to fetch
 #   ARCTAG_INT8_URL  optional URL of arctag_int8.onnx when it is not in the HF repo (e.g. a GitHub release asset;

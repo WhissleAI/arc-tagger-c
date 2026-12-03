@@ -24,7 +24,7 @@ that tags words from any ASR, or plain text, as they arrive.
 ```bash
 git clone https://github.com/WhissleAI/arc-tagger-c && cd arc-tagger-c
 ./scripts/download_onnxruntime.sh        # ONNX Runtime 1.20.1 (skip it and build with -DARCTAG_WITH_ORT=OFF)
-./scripts/fetch_model.sh                 # public model files (int8) -> ./model; ARCTAG_FETCH=all adds fp32
+HF_TOKEN=hf_... ./scripts/fetch_model.sh # gated repo: accept the terms on the model page; int8 -> ./model (ARCTAG_FETCH=all adds fp32)
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 ctest --test-dir build --output-on-failure
 
