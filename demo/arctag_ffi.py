@@ -81,7 +81,7 @@ class ArcError(RuntimeError):
 class Handle:
     """one arctag handle (one ONNX Runtime session, one word stream)"""
 
-    def __init__(self, lib, model_dir, precision="fp32", threads=0):
+    def __init__(self, lib, model_dir, precision="int8", threads=0):
         self.lib, self.L = lib, lib.L
         o = _Options()
         self.L.arctag_options_init(ctypes.byref(o))

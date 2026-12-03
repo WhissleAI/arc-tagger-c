@@ -3,7 +3,7 @@
   "use_case": "Sports media: live commentary",
   "description": "Play-by-play and studio commentary: score / clock / stat / jersey numbers, teams and players, scoring and game events (score, touchdown, wicket, turnover, foul, substitution, ...), game state and broadcast mode. Masks on-air profanity.",
   "model_dir": "../model",
-  "precision": "fp32",
+  "precision": "int8",
   "threads": 2,
   "mode": "streaming",
   "stream_ctx": 256,

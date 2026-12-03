@@ -1,6 +1,6 @@
 /* arctag_server: a tiny single-threaded JSON server around one arctag handle (one stream).
  *
- *   arctag_server [-m MODEL_DIR] [-c CONFIG.json] [--int8] [--backend native|onnxruntime] [-t THREADS] [-d DOMAIN] (--stdin | --port N [--host ADDR])
+ *   arctag_server [-m MODEL_DIR] [-c CONFIG.json] [--int8|--fp32] [--backend native|onnxruntime] [-t THREADS] [-d DOMAIN] (--stdin | --port N [--host ADDR])
  *   --stdin: JSON lines on stdin -> one JSON line per request on stdout
  *        {"op":"tag","text":"..."}  {"op":"tag_words","words":[...]}  {"op":"push","words":[...],"from":k,"endpoint":true}
  *        {"op":"poll"}  {"op":"reset"}  {"op":"set","key":"domain","value":"meeting"}  {"op":"config","config":{...}}  {"op":"info"}
@@ -182,7 +182,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--host") && i + 1 < argc) host = argv[++i];
         else if (!strcmp(argv[i], "-d") && i + 1 < argc) domain = argv[++i];
         else if (!strcmp(argv[i], "--stdin")) use_stdin = 1;
-        else { fprintf(stderr, "usage: %s [-m MODEL_DIR] [-c CONFIG.json] [--int8] [--backend native|onnxruntime] [-t THREADS] [-d DOMAIN] (--stdin | --port N [--host ADDR])\n", argv[0]); return 2; }
+        else { fprintf(stderr, "usage: %s [-m MODEL_DIR] [-c CONFIG.json] [--int8|--fp32] [--backend native|onnxruntime] [-t THREADS] [-d DOMAIN] (--stdin | --port N [--host ADDR])\n", argv[0]); return 2; }
     }
     char err[512];
     arctag_t *h;

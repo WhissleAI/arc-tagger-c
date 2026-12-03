@@ -15,7 +15,7 @@ extern "C" {
 #endif
 
 /* Settings, from the environment unless given:
- *   ARCTAG_PRECISION   fp32 (default, the reference) | int8
+ *   ARCTAG_PRECISION   int8 (default, the released graph) | fp32
  *   ARCTAG_WORKERS     handles in the request pool (default 2)
  *   ARCTAG_MAX_STREAMS concurrent realtime sessions (default 16)
  *   ARCTAG_DOMAIN      default domain (default auto)

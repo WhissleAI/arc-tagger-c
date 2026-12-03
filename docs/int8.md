@@ -1,6 +1,8 @@
 # int8 vs fp32
 
-The model repo ships two graphs of the same model: `arctag.onnx` (fp32, 34.0 MB) and `arctag_int8.onnx` (int8, 9.4 MB).
+The model repo ships two graphs of the same model: `arctag_int8.onnx` (int8, 9.4 MB) and `arctag.onnx` (fp32, 34.0 MB).
+**Since 0.6.0 int8 is the default** (the released and evaluated graph: the calibrated heads were fitted on its outputs);
+fp32 stays available as an option.
 
 `arctag_int8.onnx` is **weight-only int8**:
 
@@ -17,21 +19,21 @@ The model repo ships two graphs of the same model: `arctag.onnx` (fp32, 34.0 MB)
 | memory per handle | 26 MB RSS (fp32: 72 MB) | 118 MB, same as fp32 |
 | streaming vs offline | identical | identical |
 
-Load it with any of:
+int8 loads by default. Load fp32 with any of:
 
 ```c
-arctag_options o; arctag_options_init(&o); o.precision = ARCTAG_INT8;     /* C API */
+arctag_options o; arctag_options_init(&o); o.precision = ARCTAG_FP32;     /* C API (arctag_options_init sets int8) */
 arctag_create_ex("model", &o, err, sizeof err);
-arctag_set_option(h, "precision", "int8");                               /* or later: reloads the model */
+arctag_set_option(h, "precision", "fp32");                               /* or later: reloads the model */
 ```
 
-- `"precision": "int8"` in a config;
-- `--int8` in the CLI tools and the server;
-- `ARCTAG_PRECISION=int8` for `arctag_create`;
+- `"precision": "fp32"` in a config;
+- `--fp32` in the CLI tools and the server;
+- `ARCTAG_PRECISION=fp32` for `arctag_create`;
 - `o.model_file` / `--model-file F` for any other `.onnx` file in the model directory.
 
-**Recommendation.** Use int8 with the native backend (the default) for edge devices and many handles per process: it
-loads in 68 ms, streams at 2.9 ms per word and needs 26 MB per handle. Use fp32 when you need the reference output.
+**Recommendation.** Use int8 with the native backend (both the default): it loads in 68 ms, streams at 2.9 ms per word
+and needs 26 MB per handle. The calibrated heads were fitted on int8 outputs; fp32 uses the same heads.
 
 ## ONNX Runtime session settings
 
@@ -117,5 +119,5 @@ Model releases up to v0.4.0 shipped a *dynamic* int8 `arctag_int8.onnx` (ONNX Ru
 per-channel uint8 weights, activations quantised per call). The library still loads such a file: the native backend
 converts it to float tables at load (`weights: "int8-folded"` in `arctag_info`, 52 MB, fp32 speed), and ONNX Runtime
 runs its int8 kernels (77 MB). It agrees less well with fp32 (held-out span F1 0.963, toxicity spans 0.824), and under
-ONNX Runtime its streaming scores depend slightly on the window. Fetch v0.4.1 or later (`fetch_model.sh` does by
-default) for the weight-only file.
+ONNX Runtime its streaming scores depend slightly on the window. Fetch v0.4.1 or later (`fetch_model.sh` fetches
+v0.6.0 by default) for the weight-only file.

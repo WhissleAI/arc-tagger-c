@@ -3,7 +3,7 @@
   "use_case": "Voice assistant: intents and slots",
   "description": "Device-directed commands from an on-device or cloud ASR: the utterance intent (60 assistant intents + general intents), slot spans (times, dates, durations, places, people, products) and the command-complete event that tells the app when to act.",
   "model_dir": "../model",
-  "precision": "fp32",
+  "precision": "int8",
   "threads": 2,
   "mode": "streaming",
   "stream_ctx": 128,

@@ -3,7 +3,7 @@
   "use_case": "Trust & safety / gaming voice chat: profanity, toxicity, threats, child safety",
   "description": "Live game / stream voice chat. Profanity and toxicity spans (insult, hate, threat, sexual, self-harm), utterance-level threat escalation, child-safety (grooming cue, inappropriate), solicitation, scam and PII-leak flags; masks profanity / toxicity / PII in the caption.",
   "model_dir": "../model",
-  "precision": "fp32",
+  "precision": "int8",
   "threads": 2,
   "mode": "streaming",
   "stream_ctx": 128,

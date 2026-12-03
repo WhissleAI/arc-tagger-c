@@ -8,7 +8,7 @@ Deepgram key, the Live tab does the same for your microphone or a browser tab.
 
 ```bash
 demo/run.sh                  # builds if needed, fetches ./model if empty, serves http://localhost:8080
-demo/run.sh --int8 --port 9000
+demo/run.sh --port 9000
 ```
 
 By hand: build the library ([README](../README.md#quickstart)), `python3 -m pip install -r demo/requirements.txt`
@@ -21,7 +21,7 @@ The server loads the shared library the build makes (`build/libarctag.so`, `.dyl
 |---|---|---|
 | `--port` | `8080` (`$ARCTAG_DEMO_PORT`) | `0` picks a free port |
 | `--host` | `127.0.0.1` (`$ARCTAG_DEMO_HOST`) | `0.0.0.0` serves your LAN: there is no login |
-| `--int8` | off | default precision int8; the page can switch per session |
+| `--fp32` | off | default precision fp32 (int8 is the default when `arctag_int8.onnx` is present); the page can switch per session |
 | `--model` | `./model` (`$ARCTAG_MODEL_DIR`) | model directory |
 | `--configs` | `./configs` | every `*.json` is offered as a vertical |
 | `--lib` | `build/` | path of the shared library |

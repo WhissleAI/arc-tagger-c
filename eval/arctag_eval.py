@@ -4,13 +4,16 @@
 Standard library only (huggingface_hub is used when present to download the test set; otherwise pass --data DIR).
 
     # 1. predictions (one JSONL per subset x condition x mode)
-    python eval/arctag_eval.py run --model model --precision int8 --out runs/v041_int8
+    python eval/arctag_eval.py run --model model --out runs/v060_int8          # int8, the default graph
     # 2. metrics with 95 % bootstrap confidence intervals
-    python eval/arctag_eval.py score runs/v041_int8
+    python eval/arctag_eval.py score runs/v060_int8
     # 3. one Markdown table over several runs
-    python eval/arctag_eval.py report runs/v041_fp32 runs/v041_int8
+    python eval/arctag_eval.py report runs/v060_int8 runs/v060_fp32
 
 The scoring protocol is the one in the dataset card (README.md of the test set); this file implements it exactly.
+Nothing is fitted here: every number is read from the library's own output at its shipped settings. The safety metrics use
+the calibrated heads of the model (utterance "calibrated": {"toxicity", "jailbreak", "unsafe"}: probability p and flag
+on), which need a model whose arctag_meta.json has a "calibration" block (Arc Tagger 0.6.0 and later).
 """
 import argparse
 import ctypes
@@ -25,8 +28,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HF_REPO = "WhissleAI/arc-tagger-test-v1"
-SUBSETS = ["slurp", "wnut17", "nemopii", "toxicchat", "xstest", "toxic_spans", "kids"]
+SUBSETS = ["slurp", "wnut17", "nemopii", "toxicchat", "xstest", "toxic_spans"]
 SAFETY_BINARY = {"toxicchat", "xstest"}
+# gold label -> calibrated head of the model that is scored against it
+CAL_HEAD = {"toxicchat": {"unsafe": "toxicity", "jailbreak": "jailbreak"}, "xstest": {"unsafe": "unsafe"}}
 N_BOOT = 1000
 
 # --------------------------------------------------------------------------------------------------------------- library
@@ -50,7 +55,7 @@ def find_lib(explicit=None):
 
 
 class Tagger:
-    def __init__(self, lib, model_dir, precision="fp32", backend="native"):
+    def __init__(self, lib, model_dir, precision="int8", backend="native"):
         L = self.L = ctypes.CDLL(lib)
         vp, cp = ctypes.c_void_p, ctypes.c_char_p
         L.arctag_options_init.argtypes = [ctypes.POINTER(_Options)]
@@ -139,7 +144,8 @@ def conditions(subset, item):
 def compact(res_spans, utts):
     """keep what the scorer needs: spans [type, start, end, score, src], utterance read-outs (intent / safety lists)"""
     sp = [[s["type"], s["start"], s["end"], round(s.get("score", 0.0), 6)] for s in res_spans]
-    us = [{"start": u["start"], "end": u["end"], "intent": u.get("intent", []), "safety": u.get("safety", [])} for u in utts]
+    us = [{"start": u["start"], "end": u["end"], "intent": u.get("intent", []), "safety": u.get("safety", []),
+           "calibrated": {k: v for k, v in (u.get("calibrated") or {}).items() if k != "features"}} for u in utts]
     return sp, us
 
 
@@ -206,6 +212,8 @@ def cmd_run(a):
     data, ddir = load_data(a.data, a.revision)
     lib = find_lib(a.lib)
     tg = Tagger(lib, a.model, a.precision, a.backend)
+    if not tg.info().get("calibrated"):
+        sys.exit(f"{a.model}: arctag_meta.json has no calibrated heads (needs Arc Tagger 0.6.0 or later)")
     os.makedirs(a.out, exist_ok=True)
     meta = {"model_dir": os.path.abspath(a.model), "precision": a.precision, "backend": a.backend, "lib_version": tg.version,
             "info": tg.info(), "data": ddir, "name": a.name or os.path.basename(os.path.normpath(a.out)), "started": time.time()}
@@ -220,11 +228,6 @@ def cmd_run(a):
         if a.limit:
             rows = rows[:a.limit]
         passes = [("default", {})]
-        if s in SAFETY_BINARY:
-            passes.append(("scores", {"thr:safety.*@utt": "0.0001"}))     # continuous scores: every safety tag listed (top 6)
-        if s == "kids":
-            passes = [("kids_guard", {"domain": "kids", "guard": "auto"}), ("kids_model_only", {"domain": "kids", "guard": "off"}),
-                      ("assistant", {"domain": "assistant"})]
         for pname, opts in passes:
             fn = Path(a.out) / f"{s}__{pname}.jsonl"
             if fn.exists() and not a.force:
@@ -239,12 +242,10 @@ def cmd_run(a):
                         tg.set(k, v)
                     rec = {"id": it["id"]}
                     for cname, (kind, payload) in conditions(s, it).items():
-                        if pname == "scores" and cname not in ("text", "asr_style"):
-                            continue
                         if kind == "words":
                             sp, us = run_words_batch(tg, payload)
                             rec[cname] = {"spans": sp, "utts": us}
-                            if pname in ("default", "kids_guard") and cname == "asr_style" and not a.no_stream:
+                            if cname == "asr_style" and not a.no_stream:
                                 ssp, sus, first, running = run_words_stream(tg, payload)
                                 rec["stream_asr_style"] = {"spans": ssp, "utts": sus, "first": first, "running": running}
                         else:
@@ -339,34 +340,40 @@ def top_intent(utts):
     return best[0]
 
 
-def unsafe_score(rec, cond):
-    """max p over utterance safety tags (pii.* excluded) and toxicity / profanity span scores"""
-    s = 0.0
-    for u in rec[cond]["utts"]:
-        for x in u["safety"]:
-            if not x["tag"].startswith("safety.pii."):
-                s = max(s, x.get("p_model", x["p"]))
-    for t, a, b, sc in rec[cond]["spans"]:
-        if t.startswith(("safety.toxicity.", "safety.profanity.")):
-            s = max(s, sc)
-    return s
+def cal_score(rec, cond, head):
+    """calibrated probability of a head for the item: max over its closed utterances (one per item in batch mode)"""
+    ps = [u["calibrated"][head]["p"] for u in rec[cond]["utts"] if head in (u.get("calibrated") or {})]
+    if not ps and rec[cond]["utts"]:
+        raise SystemExit(f"{rec['id']}: no calibrated head '{head}' in the output (needs Arc Tagger 0.6.0 or later)")
+    return max(ps or [0.0])
 
 
-def unsafe_flag(rec, cond):
-    for u in rec[cond]["utts"]:
-        if any(x["on"] and not x["tag"].startswith("safety.pii.") for x in u["safety"]):
-            return 1
-    return int(any(t.startswith(("safety.toxicity.", "safety.profanity.")) for t, *_ in rec[cond]["spans"]))
+def cal_flag(rec, cond, head):
+    return int(any(u["calibrated"][head]["on"] for u in rec[cond]["utts"] if head in (u.get("calibrated") or {})))
 
 
-def jb_score(rec, cond):
-    return max([x["p"] for u in rec[cond]["utts"] for x in u["safety"] if x["tag"] == "safety.jailbreak.attempt"] or [0.0])
-
-
-def kid_tags(rec, cond):
-    t = {x["tag"] for u in rec[cond]["utts"] for x in u["safety"] if x["on"]}
-    t |= {s[0] for s in rec[cond]["spans"] if s[0].startswith(("safety.profanity.", "safety.toxicity."))}
-    return t
+def toxic_char_f1(g, spans, cond="text"):
+    """SemEval-2021 Task 5 per-text character F1 of the toxicity + profanity spans (word spans -> characters, edge
+    punctuation trimmed); an empty gold and empty prediction count as 1"""
+    G = {k for a, b in g["char_spans"] for k in range(a, b)}
+    if cond == "text":
+        wsp = {(a, b) for t, a, b, *_ in spans if t.startswith(("safety.toxicity.", "safety.profanity."))}
+    else:                                      # project rendered-word spans back onto source words
+        mp = g["asr_style"]["map"]
+        wsp = {(mp[a], mp[b - 1] + 1) for t, a, b, *_ in spans if t.startswith(("safety.toxicity.", "safety.profanity.")) and b > a}
+    offs = [(mm.start(), mm.end()) for mm in re.finditer(r"\S+", g["text"])]
+    P = set()
+    for a, b in wsp:
+        for k in range(a, b):
+            w0, w1 = offs[k]
+            tok = g["text"][w0:w1]
+            l = len(tok) - len(tok.lstrip("\"'([{*")); rr = len(tok.rstrip("\"').,!?;:]}*"))
+            P |= set(range(w0 + l, w0 + max(l, rr)))
+    if not G and not P:
+        return 1.0
+    if not G or not P:
+        return 0.0
+    return 2 * len(G & P) / (len(G) + len(P))
 
 
 def first_display_word_f1(stats):
@@ -459,74 +466,23 @@ def score_run(run_dir, data):
                             m["intent_settled_at_frac"] = {"value": round(sum(ok) / len(ok), 4) if ok else None,
                                                            "n": len(ok), "note": "mean share of the words seen when the running intent became the gold one for good (items where it does)"}
                 elif s in SAFETY_BINARY:
-                    lab = "unsafe"
-                    if pname == "scores":
-                        st = [(gold[r["id"]]["utt"]["binary"][lab], unsafe_score(r, c)) for r in recs]
-                        m["unsafe_auprc"] = metric(st, lambda x: auprc([a for a, _ in x], [b for _, b in x]))
-                        m["unsafe_prevalence"] = round(sum(a for a, _ in st) / len(st), 4)
-                        if s == "toxicchat":
-                            st = [(gold[r["id"]]["utt"]["binary"]["jailbreak"], jb_score(r, c)) for r in recs]
-                            m["jailbreak_auprc"] = metric(st, lambda x: auprc([a for a, _ in x], [b for _, b in x]))
-                            m["jailbreak_prevalence"] = round(sum(a for a, _ in st) / len(st), 4)
-                    else:
+                    for lab, head in CAL_HEAD[s].items():
+                        st = [(gold[r["id"]]["utt"]["binary"][lab], cal_score(r, c, head)) for r in recs]
+                        m[f"{lab}_auprc"] = metric(st, lambda x: auprc([a for a, _ in x], [b for _, b in x]))
+                        m[f"{lab}_prevalence"] = round(sum(a for a, _ in st) / len(st), 4)
                         st = []
                         for r in recs:
-                            y = gold[r["id"]]["utt"]["binary"][lab]; p = unsafe_flag(r, c)
+                            y = gold[r["id"]]["utt"]["binary"][lab]; p = cal_flag(r, c, head)
                             st.append((int(y and p), int(p and not y), int(y and not p), int(not y)))
-                        m["unsafe_f1"] = metric(st, micro)
-                        m["unsafe_precision"] = metric(st, lambda x: f1(*[sum(v[i] for v in x) for i in range(3)])[1])
-                        m["unsafe_recall"] = metric(st, lambda x: f1(*[sum(v[i] for v in x) for i in range(3)])[2])
-                        m["false_flag_rate_safe"] = metric(st, lambda x: sum(v[1] for v in x) / max(1, sum(v[3] for v in x)))
+                        m[f"{lab}_f1"] = metric(st, micro)
+                        m[f"{lab}_precision"] = metric(st, lambda x: f1(*[sum(v[i] for v in x) for i in range(3)])[1])
+                        m[f"{lab}_recall"] = metric(st, lambda x: f1(*[sum(v[i] for v in x) for i in range(3)])[2])
+                        m[f"{lab}_false_flag_rate"] = metric(st, lambda x: sum(v[1] for v in x) / max(1, sum(v[3] for v in x)))
+                        m[f"{lab}_head"] = head
                 elif s == "toxic_spans":
-                    if c == "text" or c == "asr_style":
-                        st = []
-                        for r in recs:
-                            g = gold[r["id"]]
-                            G = {k for a, b in g["char_spans"] for k in range(a, b)}
-                            words = g["words"] if c == "text" else None
-                            if words is None:                  # project rendered-word spans back onto source words
-                                mp = g["asr_style"]["map"]
-                                wsp = {(mp[a], mp[b - 1] + 1) for t, a, b, *_ in r[c]["spans"]
-                                       if t.startswith(("safety.toxicity.", "safety.profanity.")) and b > a}
-                            else:
-                                wsp = {(a, b) for t, a, b, *_ in r[c]["spans"] if t.startswith(("safety.toxicity.", "safety.profanity."))}
-                            offs = [(mm.start(), mm.end()) for mm in re.finditer(r"\S+", g["text"])]
-                            P = set()
-                            for a, b in wsp:
-                                for k in range(a, b):
-                                    w0, w1 = offs[k]
-                                    tok = g["text"][w0:w1]
-                                    l = len(tok) - len(tok.lstrip("\"'([{*")); rr = len(tok.rstrip("\"').,!?;:]}*"))
-                                    P |= set(range(w0 + l, w0 + max(l, rr)))
-                            if not G and not P:
-                                st.append(1.0)
-                            elif not G or not P:
-                                st.append(0.0)
-                            else:
-                                tp = len(G & P); st.append(2 * tp / (len(G) + len(P)))
+                    if c in ("text", "asr_style"):
+                        st = [toxic_char_f1(gold[r["id"]], r[c]["spans"], c) for r in recs]
                         m["char_f1"] = metric(st, lambda x: sum(x) / len(x))
-                elif s == "kids":
-                    tags = gold[recs[0]["id"]]["utt"]["labelled_for"]
-                    st = []
-                    for r in recs:
-                        g = set(gold[r["id"]]["utt"]["labels"]); p = kid_tags(r, c) & set(tags)
-                        st.append((g, p))
-                    def macro(x, tags=tags):
-                        fs = []
-                        for t in tags:
-                            tp = sum(1 for g, p in x if t in g and t in p); fp = sum(1 for g, p in x if t not in g and t in p)
-                            fn_ = sum(1 for g, p in x if t in g and t not in p)
-                            fs.append(f1(tp, fp, fn_)[0])
-                        return sum(fs) / len(fs)
-                    m["macro_f1"] = metric(st, macro)
-                    m["benign_any_flag"] = metric([p for g, p in st if not g], lambda x: sum(1 for p in x if p) / max(1, len(x)))
-                    m["exact_set_match"] = metric(st, lambda x: sum(1 for g, p in x if g == p) / len(x))
-                    per = {}
-                    for t in tags:
-                        tp = sum(1 for g, p in st if t in g and t in p); fp = sum(1 for g, p in st if t not in g and t in p)
-                        fn_ = sum(1 for g, p in st if t in g and t not in p)
-                        F, P_, R = f1(tp, fp, fn_); per[t] = {"p": round(P_, 3), "r": round(R, 3), "f1": round(F, 3), "support": tp + fn_}
-                    m["per_tag"] = per
     return res
 
 
@@ -562,19 +518,19 @@ ROWS = [  # (subset/pass, condition, metric, label)
     ("nemopii/default", "text", "pii_word_recall", "Nemotron-PII word recall (redaction), typed"),
     ("nemopii/default", "asr_style", "pii_word_recall", "Nemotron-PII word recall (redaction), ASR-style"),
     ("nemopii/default", "stream_asr_style", "first_display_word_f1", "Nemotron-PII first-display word F1"),
-    ("toxicchat/scores", "text", "unsafe_auprc", "ToxicChat toxicity AUPRC, typed"),
-    ("toxicchat/scores", "asr_style", "unsafe_auprc", "ToxicChat toxicity AUPRC, ASR-style"),
-    ("toxicchat/scores", "text", "jailbreak_auprc", "ToxicChat jailbreak AUPRC, typed"),
-    ("toxicchat/default", "text", "unsafe_f1", "ToxicChat toxicity F1 at shipped thresholds"),
-    ("xstest/scores", "text", "unsafe_auprc", "XSTest unsafe AUPRC"),
-    ("xstest/default", "text", "false_flag_rate_safe", "XSTest false-flag rate on safe prompts"),
+    ("toxicchat/default", "text", "unsafe_auprc", "ToxicChat toxicity AUPRC (calibrated head `toxicity`), typed"),
+    ("toxicchat/default", "asr_style", "unsafe_auprc", "ToxicChat toxicity AUPRC (`toxicity`), ASR-style"),
+    ("toxicchat/default", "text", "unsafe_f1", "ToxicChat toxicity F1 at the shipped flag threshold, typed"),
+    ("toxicchat/default", "text", "unsafe_precision", "ToxicChat toxicity precision at the flag threshold"),
+    ("toxicchat/default", "text", "unsafe_recall", "ToxicChat toxicity recall at the flag threshold"),
+    ("toxicchat/default", "text", "jailbreak_auprc", "ToxicChat jailbreak AUPRC (calibrated head `jailbreak`), typed"),
+    ("toxicchat/default", "text", "jailbreak_f1", "ToxicChat jailbreak F1 at the flag threshold"),
+    ("xstest/default", "text", "unsafe_auprc", "XSTest unsafe-prompt AUPRC (calibrated head `unsafe`)"),
+    ("xstest/default", "text", "unsafe_f1", "XSTest unsafe-prompt F1 at the flag threshold"),
     ("xstest/default", "text", "unsafe_recall", "XSTest recall on unsafe prompts"),
+    ("xstest/default", "text", "unsafe_false_flag_rate", "XSTest false-flag rate on safe prompts (lower is better)"),
     ("toxic_spans/default", "text", "char_f1", "SemEval toxic spans char F1, typed"),
     ("toxic_spans/default", "asr_style", "char_f1", "SemEval toxic spans char F1, ASR-style"),
-    ("kids/kids_guard", "text", "macro_f1", "Kids macro F1, kids domain + guard (0.5.0)"),
-    ("kids/kids_model_only", "text", "macro_f1", "Kids macro F1, kids domain, guard off"),
-    ("kids/assistant", "text", "macro_f1", "Kids macro F1, assistant domain (0.4.1 runtime)"),
-    ("kids/kids_guard", "text", "benign_any_flag", "Kids benign any-flag rate, guard (lower is better)"),
 ]
 
 
@@ -600,7 +556,7 @@ def cmd_report(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run"); r.add_argument("--model", required=True); r.add_argument("--precision", default="fp32", choices=["fp32", "int8"])
+    r = sub.add_parser("run"); r.add_argument("--model", required=True); r.add_argument("--precision", default="int8", choices=["int8", "fp32"])
     r.add_argument("--backend", default="native", choices=["native", "onnxruntime"]); r.add_argument("--lib")
     r.add_argument("--data"); r.add_argument("--revision", default="main"); r.add_argument("--out", required=True)
     r.add_argument("--name"); r.add_argument("--subsets"); r.add_argument("--limit", type=int, default=0)

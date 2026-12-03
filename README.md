@@ -11,18 +11,20 @@ that tags words from any ASR, or plain text, as they arrive.
   action items, sports plays.
 - **Utterance read-outs**: intent, dialogue act, safety (scam, PII leak / request, threat, crisis, child safety,
   jailbreak), affect, speaker role, topic, content state.
+- **Calibrated safety heads**: `toxicity`, `jailbreak` and `unsafe` per utterance, each a calibrated probability
+  with a flag threshold, fitted on public development data.
 - **Redaction**, per-vertical configs, and a kids / game guard layer.
 - **CPU only, no dependencies**: the native C backend loads in under 200 ms and streams at a few ms per word.
   ONNX Runtime is an optional second backend.
 
-284 tags across 10 read-outs. English only. Library 0.5.0, model release v0.4.1.
+284 tags across 10 read-outs. English only. Library 0.6.0, model release v0.6.0 (int8 by default).
 
 ## Quickstart
 
 ```bash
 git clone https://github.com/WhissleAI/arc-tagger-c && cd arc-tagger-c
 ./scripts/download_onnxruntime.sh        # ONNX Runtime 1.20.1 (skip it and build with -DARCTAG_WITH_ORT=OFF)
-./scripts/fetch_model.sh                 # public model files -> ./model (no token needed)
+./scripts/fetch_model.sh                 # public model files (int8) -> ./model; ARCTAG_FETCH=all adds fp32
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 ctest --test-dir build --output-on-failure
 
@@ -50,12 +52,19 @@ From the public Hugging Face repo [`WhissleAI/arc-tagger`](https://huggingface.c
 
 | file | what |
 |---|---|
-| `arctag.onnx` | fp32 graph, 34 MB |
-| `arctag_int8.onnx` | weight-only int8, 9.4 MB (see [docs/int8.md](docs/int8.md)) |
-| `arctag_meta.json` | read-out columns, thresholds, decoding constants |
+| `arctag_int8.onnx` | weight-only int8, 9.4 MB: **the default** (see [docs/int8.md](docs/int8.md)) |
+| `arctag.onnx` | fp32 graph, 34 MB (optional: `ARCTAG_FETCH=all` or `fp32`) |
+| `arctag_meta.json` | read-out columns, thresholds, calibrated heads, decoding constants |
 | `tokenizer.json` | byte-level BPE tokenizer |
 
-Use the files of model release v0.4.1 with this library; `fetch_model.sh` fetches that tag by default.
+Use the files of model release v0.6.0 with this library; `fetch_model.sh` fetches that tag by default. Older releases
+load too, without the calibrated heads.
+
+## Evaluation
+
+[`eval/`](eval/README.md) scores a model through this library on the public test set
+[`WhissleAI/arc-tagger-test-v1`](https://huggingface.co/datasets/WhissleAI/arc-tagger-test-v1), with nothing fitted in
+the script. Results for v0.6.0 (int8) are on the [model card](https://huggingface.co/WhissleAI/arc-tagger).
 
 ## Documentation
 
@@ -63,7 +72,8 @@ Use the files of model release v0.4.1 with this library; `fetch_model.sh` fetche
 |---|---|
 | [docs/USAGE.md](docs/USAGE.md) | tools, C API, options, configs, redaction, output JSON |
 | [docs/MODEL.md](docs/MODEL.md) | tags, how decoding works, limits, parity with the Python reference |
-| [docs/int8.md](docs/int8.md) | int8 vs fp32: accuracy, speed, memory |
+| [docs/int8.md](docs/int8.md) | int8 (default) vs fp32: accuracy, speed, memory |
+| [eval/README.md](eval/README.md) | evaluation on arc-tagger-test-v1 |
 | [docs/KIDS.md](docs/KIDS.md) | kids / game domain and the guard layer |
 | [configs/](configs/README.md) | ready configs per vertical |
 | [docs/README.md](docs/README.md) | all docs |
@@ -82,7 +92,7 @@ Use the files of model release v0.4.1 with this library; `fetch_model.sh` fetche
 ## Licence
 
 Code (including this inference code) and model weights: CC BY-NC 4.0 plus the Whissle terms in [LICENSE](LICENSE),
-non-commercial use only. Commercial use needs a separate written licence from Whissle Inc.: ksingla@whissle.ai.
+non-commercial use only. Commercial use needs a separate written licence from Whissle Inc. (https://whissle.ai).
 Third-party components keep their own licences: see [NOTICE](NOTICE).
 
 ## Links

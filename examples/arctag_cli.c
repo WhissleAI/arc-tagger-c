@@ -1,5 +1,5 @@
 /* arctag_cli: tag a text (argument or stdin) and print the JSON result.
- *   arctag_cli [-m MODEL_DIR] [-c CONFIG.json] [--int8] [--backend native|onnxruntime] [-d DOMAIN] [-a ASR] [-t THREADS] [--redact POLICY] [--emit LIST]
+ *   arctag_cli [-m MODEL_DIR] [-c CONFIG.json] [--int8|--fp32] [--backend native|onnxruntime] [-d DOMAIN] [-a ASR] [-t THREADS] [--redact POLICY] [--emit LIST]
  *              [--tags PREFIXES] [--thr PATTERN=VALUE]... [--words] [--stream] [--info] "text ..."
  *   echo "text" | arctag_cli -m model
  * --words reads a JSON word array (strings or {"w","t0","t1","conf","spk","eou"}) instead of plain text.

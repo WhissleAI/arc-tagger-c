@@ -3,7 +3,7 @@
   "use_case": "Legal / court: legal references, objections and rulings",
   "description": "Court hearings and depositions: legal-reference spans (statutes, rules, cases), people / organisations / dates, the objection / sustained / overruled events, court roles (judge, counsel, witness), the legal phase and case area.",
   "model_dir": "../model",
-  "precision": "fp32",
+  "precision": "int8",
   "threads": 4,
   "mode": "batch",
   "max_ctx": 2048,
