@@ -15,7 +15,7 @@ FP32, INT8 = 0, 1
 
 
 class _Options(ctypes.Structure):
-    _fields_ = [("size", ctypes.c_size_t), ("precision", ctypes.c_int), ("threads", ctypes.c_int), ("model_file", ctypes.c_char_p)]
+    _fields_ = [("size", ctypes.c_size_t), ("precision", ctypes.c_int), ("threads", ctypes.c_int), ("model_file", ctypes.c_char_p), ("backend", ctypes.c_int)]   # = arctag_options (arctag_options_init writes every field)
 
 
 def lib_candidates(root):
