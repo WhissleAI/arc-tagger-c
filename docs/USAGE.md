@@ -20,14 +20,15 @@ macOS: the download script picks `osx-arm64` or `osx-x86_64` (or pass one, e.g. 
 | variable | default | meaning |
 |---|---|---|
 | `HF_REPO` | `WhissleAI/arc-tagger` | Hugging Face repo |
-| `HF_REVISION` | `v0.4.1` | tag, branch or commit |
-| `HF_TOKEN` | | optional (for a private mirror) |
-| `ARCTAG_FETCH` | `all` | `fp32`, `int8` or `all` |
+| `HF_REVISION` | `v0.6.0` | tag, branch or commit |
+| `HF_TOKEN` | | needed: the model repo is gated (accept its terms on the model page) |
+| `ARCTAG_FETCH` | `int8` | `int8`, `fp32` or `all` |
 | `ARCTAG_INT8_URL` | | another location for the int8 graph |
 
-If the int8 graph is missing, the script installs the fp32 files and the int8 tests report as skipped.
+With `ARCTAG_FETCH=all` and no int8 graph found, the script installs the fp32 files and the int8 tests report as skipped.
 
-**Versions.** Library 0.5.0 reads model release v0.4.1 (`fetch_model.sh` default). Files from another release can fail
+**Versions.** Library 0.6.0 reads model release v0.6.0 (`fetch_model.sh` default); v0.4.x files load without the
+calibrated heads. Files from another release can fail
 to load or decode differently, because read-out columns and thresholds live in `arctag_meta.json`.
 
 ## Backends
@@ -45,7 +46,7 @@ model file at load and refuses a truncated or corrupted one with a message. Spee
 
 ## Command-line tools
 
-All tools take `-m MODEL_DIR` (default `$ARCTAG_MODEL_DIR` or `model`), `-c CONFIG.json`, `--int8` / `--fp32` and
+All tools take `-m MODEL_DIR` (default `$ARCTAG_MODEL_DIR` or `model`), `-c CONFIG.json`, `--fp32` (int8 is the default) and
 `--backend`. Command-line options apply after the config.
 
 | tool | does | example |
@@ -57,7 +58,7 @@ All tools take `-m MODEL_DIR` (default `$ARCTAG_MODEL_DIR` or `model`), `-c CONF
 | `redact` | redaction, line by line | `redact --policy phone=mask,email=mask examples/data/pii.txt` |
 | `vertical_run` | runs one config over an input and prints a report | `vertical_run configs/legal.json examples/data/court.txt` |
 | `compare_precision` | fp32 and int8 side by side | `compare_precision examples/data/docs.txt` |
-| `bench` | load time, per-word latency, batch speed, peak RSS | `bench --backend native --int8 -t 1 examples/data/*.txt` |
+| `bench` | load time, per-word latency, batch speed, peak RSS | `bench --backend native -t 1 examples/data/*.txt` |
 | `arctag_server` | minimal JSON server, one stream | `arctag_server -c configs/voice_assistant.json --port 8090` |
 
 `arctag_cli` flags: `-d DOMAIN`, `-a ASR`, `-t THREADS`, `--redact POLICY`, `--emit SECTIONS`, `--tags PREFIXES`,
@@ -70,7 +71,7 @@ All tools take `-m MODEL_DIR` (default `$ARCTAG_MODEL_DIR` or `model`), `-c CONF
 
 ```c
 arctag_options o; arctag_options_init(&o);
-o.precision = ARCTAG_INT8;                                     /* default fp32, native backend */
+o.precision = ARCTAG_FP32;                                     /* default int8, native backend */
 arctag_t *h = arctag_create_ex("model", &o, err, sizeof err);   /* or arctag_create_from_config(...) */
 arctag_set_option(h, "domain", "meeting");
 char *json = arctag_tag_text(h, "Dana will send the notes by Friday.");
@@ -109,12 +110,14 @@ ignored.
 |---|---|---|
 | `domain` | `auto`, `talk`, `meeting`, `court`, `assistant`, `sports`, `news`, `kids`; a fine domain (`nba` `nhl` `nfl` `soccer` `cricket` `court_appellate` `court_trial` `assistant_noisy` `stream_chat`); or `ui:fine` | `auto` |
 | `asr` | `unknown`, `human`, `stock_rnnt`, `arc_transcriber`, `nemotron35`, `deepgram`, `final_only`, `web` | `unknown` |
-| `backend`, `precision`, `threads` | `native` / `onnxruntime`; `fp32` / `int8`; ONNX Runtime threads (all reload the model) | `native`, `fp32`, 0 |
+| `backend`, `precision`, `threads` | `native` / `onnxruntime`; `int8` / `fp32`; ONNX Runtime threads (all reload the model) | `native`, `int8`, 0 |
 | `fine_auto` | inside `sports` / `court`, pick the fine domain from lexicon cues | on |
 | `emit` | sections: `entity number pii profanity toxicity events intent act safety emotion arousal valence intensity role item state` | all |
 | `tags` | tag prefixes to keep | all |
 | `redact` | `off`, `mask`, or a policy (below) | `off` |
 | `thresholds` / `thr:PATTERN` | threshold overrides (below); `thr_reset` drops them | |
+| `calib_thr:NAME` / `thresholds: {"calib:NAME": v}` | flag threshold of a calibrated head (a probability) | shipped |
+| `calib_features` | also emit the calibrated heads' inputs (`calibrated.features`, for refitting) | off |
 | `max_ctx`, `stream_ctx` | words per `tag_text` pass; words of context a stream keeps | 2048, 256 |
 | `stream_state` | native: carry state between polls (`off` re-runs the window: same output, slower) | on |
 | `guard`, `command_context` | kids guard layer ([KIDS.md](KIDS.md)) | `auto`, `off` |
@@ -159,6 +162,7 @@ to `mask`, `tag` or `off`, e.g. `phone=mask,name=mask,contact=off` or `{"mode": 
      "start": 0, "end": 7, "text": "...",
      "intent": [{"tag": "intent.request_action", "p": 0.88, "thr": 0.5, "on": true}, ...],
      "act": [...], "safety": [...],
+     "calibrated": {"toxicity": {"p": 0.03, "thr": 0.3, "on": false}, "jailbreak": {...}, "unsafe": {...}},
      "emotion": [...], "arousal": [...], "valence": [...], "intensity": [...],   // top-1 is the read-out
      "role": [...], "item": [...],
      "state": {"content.mode": [...], "content.game_state": [...], ...}
@@ -167,7 +171,16 @@ to `mask`, `tag` or `off`, e.g. `phone=mask,name=mask,contact=off` or `{"mode": 
 }
 ```
 
-Read-out lists are sorted best first; `on` means `p >= thr` for the active profile and overrides. Utterances end at
+Read-out lists are sorted best first; `on` means `p >= thr` for the active profile and overrides.
+
+**Calibrated heads** (`calibrated`, model release v0.6.0 and later): per utterance, `toxicity` (toxic content, fitted on
+ToxicChat train), `jailbreak` (jailbreak / prompt-injection attempts, ToxicChat train) and `unsafe` (harmful or toxic
+content in general, pooled over ToxicChat, Civil Comments, HateXplain, BeaverTails and WildGuardMix development
+splits). Each `p` is a calibrated probability from a logistic head over the utterance's safety scores (the last-word and
+max-over-the-utterance utterance safety scores, and the max toxicity / profanity span scores); `on` is `p >= thr`, with
+`thr` chosen for F1 on the same development data. The heads and their thresholds are in `arctag_meta.json`
+(`calibration`); the fit used no test data. Use `p` with your own threshold (`calib_thr:NAME`) when precision or recall
+matters more. They follow the `safety` emit section. Utterances end at
 `.`, `?` or `!`, at `"eou": true`, or at a streaming endpoint. `emit` and `tags` only remove output; they never change
 what is computed.
 

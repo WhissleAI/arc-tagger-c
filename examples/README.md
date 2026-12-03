@@ -1,6 +1,6 @@
 # Examples
 
-Small programs built with the library (`cmake --build build`); each takes `-m MODEL_DIR`, `-c CONFIG.json`, `--int8`
+Small programs built with the library (`cmake --build build`); each takes `-m MODEL_DIR`, `-c CONFIG.json`, `--fp32`
 and `--backend`. Commands: [docs/USAGE.md](../docs/USAGE.md#command-line-tools).
 
 | file | shows |

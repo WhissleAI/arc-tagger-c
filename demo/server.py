@@ -5,7 +5,7 @@ One process serves the page (demo/static), a WebSocket at /ws and two small JSON
 arctag handle (one ONNX Runtime session). The model runs in worker threads (ctypes releases the GIL), so the event loop stays
 responsive while a poll runs.
 
-    python demo/server.py [--port 8080] [--int8] [--model model] [--threads 2]
+    python demo/server.py [--port 8080] [--fp32] [--model model] [--threads 2]
 
 Type tab: the page streams the chat draft word by word ({"type": "type_text", ...}); every draft becomes an arctag_push_words
 revision of the open utterance, then one arctag_poll. Live tab (only when DEEPGRAM_API_KEY is set): browser audio -> Deepgram
@@ -623,7 +623,7 @@ class App:
         self.verts = Verticals(Path(args.configs))
         self.labels = json.loads((HERE / "labels.json").read_text())
         self.int8_ok = (self.model_dir / "arctag_int8.onnx").is_file()
-        self.precision = "int8" if args.int8 else "fp32"
+        self.precision = "fp32" if args.fp32 or not self.int8_ok else "int8"
         if self.precision == "int8" and not self.int8_ok:
             sys.exit(f"--int8: {self.model_dir}/arctag_int8.onnx not found (ARCTAG_FETCH=int8 scripts/fetch_model.sh)")
         self.pool = Pool(self.lib, self.model_dir, args.threads)
@@ -920,7 +920,8 @@ def main(argv=None):
     ap.add_argument("--model", default=os.environ.get("ARCTAG_MODEL_DIR", str(ROOT / "model")), help="model directory (default ./model)")
     ap.add_argument("--configs", default=str(ROOT / "configs"), help="vertical configs directory (default ./configs)")
     ap.add_argument("--lib", default=None, help="path of libarctag.so / .dylib / arctag.dll (default: build/)")
-    ap.add_argument("--int8", action="store_true", help="default precision int8 (the page can still switch per session)")
+    ap.add_argument("--int8", action="store_true", help="default precision int8 (already the default when arctag_int8.onnx is present)")
+    ap.add_argument("--fp32", action="store_true", help="default precision fp32 (the page can still switch per session)")
     ap.add_argument("--threads", type=int, default=int(os.environ.get("ARCTAG_THREADS", "2")), help="ONNX Runtime threads per session (default 2)")
     ap.add_argument("--max-sessions", type=int, default=8, help="concurrent sessions (each holds one model session, ~110 MB fp32)")
     ap.add_argument("--port-file", default=None, help=argparse.SUPPRESS)

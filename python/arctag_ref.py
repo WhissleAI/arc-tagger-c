@@ -9,7 +9,7 @@ ONNX inference only: the same input features, ONNX graph and decoding as the C l
 
   python arctag_ref.py MODEL_DIR "some text" [domain]   -> JSON
   python arctag_ref.py MODEL_DIR --tokens "some text"   -> token ids per word
-  ARCTAG_PRECISION=int8 selects arctag_int8.onnx
+  int8 (arctag_int8.onnx) by default; ARCTAG_PRECISION=fp32 selects arctag.onnx
 """
 import json, math, os, re, sys
 import numpy as np
@@ -90,7 +90,7 @@ class ArcTagger:
         from tokenizers import Tokenizer
         self.meta = json.load(open(os.path.join(model_dir, "arctag_meta.json")))
         self.tok = Tokenizer.from_file(os.path.join(model_dir, "tokenizer.json"))
-        precision = precision or os.environ.get("ARCTAG_PRECISION", "fp32")
+        precision = precision or os.environ.get("ARCTAG_PRECISION", "int8")
         if precision not in ("fp32", "int8"):
             raise ValueError("precision must be fp32 or int8")
         self.precision = precision
@@ -116,6 +116,9 @@ class ArcTagger:
         self.guard = None            # None = auto (on for the kids profile), True / False
         self.cmd_ctx = False         # command context (kids guard): the turn is a command on a game screen
         self.kids_prof_min = 0.9
+        self.calib = self.meta.get("calibration") or {}
+        self.calib_thr = {h["name"]: h.get("thr", 0.5) for h in self.calib.get("heads", [])}
+        self.calib_features = False
         self._add_kids_profile(model_dir)
 
     def _add_kids_profile(self, model_dir):
@@ -173,8 +176,12 @@ class ArcTagger:
         for k, v in cfg.items():
             if k == "thresholds":
                 self.overrides = []
+                self.calib_thr = {h["name"]: h.get("thr", 0.5) for h in self.calib.get("heads", [])}
                 for pat, x in v.items():
-                    self.set_threshold(pat, x)
+                    if pat.startswith("calib:"):
+                        self.calib_thr[pat[6:]] = float(x)
+                    else:
+                        self.set_threshold(pat, x)
             elif k == "redact":
                 if isinstance(v, str):
                     v = {"mode": "off"} if v == "off" else {"mode": "mask"} if v in ("mask", "on") else \
@@ -303,7 +310,28 @@ class ArcTagger:
         idx.sort(key=lambda c: -P[c])
         return [{"tag": names[c], "p": _r6(P[c]), "thr": _r6(th[c]), "on": bool(np.float32(P[c]) >= np.float32(th[c]))} for c in idx[:k]]
 
-    def readouts(self, prof, O, j, spk):
+    def calibrated(self, O, j0, j):
+        """calibrated heads of the utterance on rows [j0, j] (= src/arctag.c calibrated)"""
+        fams = {f["name"]: f for f in self.meta["span_head"]}
+        x = []
+        for f in self.calib["features"]:
+            if f["src"].startswith("head:"):
+                fam = fams[f["src"][5:]]; A = O[fam["out_t"]][:, fam["tags"].index(f["col"])]
+            else:
+                A = O[f["src"]][:, self.cn[f["src"]].index(f["col"])]
+            j0c = min(max(j0, 0), j)
+            x.append(float(A[j]) if f.get("agg") == "last" else float(np.max(A[j0c:j + 1])))
+        xc = np.clip(np.array(x, np.float64), 1e-5, 1 - 1e-5); z0 = np.log(xc / (1 - xc))
+        out = {}
+        for h in self.calib["heads"]:
+            p = 1.0 / (1.0 + np.exp(-(h.get("b", 0.0) + float(np.dot(h["w"], z0)))))
+            t = self.calib_thr[h["name"]]
+            out[h["name"]] = {"p": _r6(p), "thr": _r6(t), "on": bool(p >= t)}
+        if self.calib_features:
+            out["features"] = [_r6(v) for v in x]
+        return out
+
+    def readouts(self, prof, O, j, spk, j0=None):
         U, S, I, Fr = O["utt"][j], O["speaker"][j], O["item"][j], O["frame"][j]
         ro = {"intent": self._top(prof, "utt", U, "intent.", 3) + self._top(prof, "utt", U, "discourse.intent.", 3),
               "act": self._top(prof, "utt", U, "discourse.act.", 3) + self._top(prof, "utt", U, "discourse.answer", 1)
@@ -323,6 +351,8 @@ class ArcTagger:
             if t:
                 st[g] = t
         ro["state"] = st
+        if self.calib.get("heads"):
+            ro["calibrated"] = self.calibrated(O, j if j0 is None else j0, j)
         return ro
 
     def spans(self, prof, O, us, lo, hi, a0):
@@ -501,7 +531,7 @@ class ArcTagger:
             for a, b in zip(starts[:-1], starts[1:]):
                 k = max(j for j, (s0, _) in enumerate(segs) if s0 < b + c0 or j == 0)
                 u = {"start": a + c0, "end": b + c0, "text": " ".join(w["w"] for w in ws[a:b])}
-                u.update(self.readouts(profs[k], Os[k], b - 1, feats[b - 1][3]))
+                u.update(self.readouts(profs[k], Os[k], b - 1, feats[b - 1][3], a))
                 res["utterances"].append(u)
         if self.guard_active(profs[-1]):
             import arctag_guard as G
@@ -539,6 +569,8 @@ class ArcTagger:
         res["spans"] = [s for s in res["spans"] if span_section(s["type"]) in em and self._keep(s["type"])]
         res["events"] = [e for e in res["events"] if "events" in em and self._keep(e["type"])] if "events" in em else []
         for u in res["utterances"]:
+            if "safety" not in em:
+                u.pop("calibrated", None)
             for k in READOUT_KEYS:
                 if k not in em:
                     u.pop(k, None)

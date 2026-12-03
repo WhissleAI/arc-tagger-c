@@ -75,6 +75,16 @@ static void cmp_utts(cJSON *a, cJSON *b, int check_text) {
         if (N(x, "start") != N(y, "start") || N(x, "end") != N(y, "end")) bad("utterance", "range");
         if (check_text) str("utterance text", S(x, "text"), S(y, "text"));
         for (int k = 0; k < NRO; k++) cmp_list(RO[k], cJSON_GetObjectItem(x, RO[k]), cJSON_GetObjectItem(y, RO[k]), "tag", "p");
+        cJSON *cx = cJSON_GetObjectItem(x, "calibrated"), *cy = cJSON_GetObjectItem(y, "calibrated");
+        if (cx && cy) {                                         /* calibrated heads (0.6.0): compared when both sides have them */
+            if (cJSON_GetArraySize(cx) != cJSON_GetArraySize(cy)) bad("calibrated", "heads");
+            for (cJSON *e = cx->child; e; e = e->next) {
+                cJSON *f = cJSON_GetObjectItem(cy, e->string);
+                if (!f) { bad("calibrated", "head missing"); continue; }
+                num("calibrated p", N(e, "p"), N(f, "p")); num("calibrated thr", N(e, "thr"), N(f, "thr"));
+                if (cJSON_IsTrue(cJSON_GetObjectItem(e, "on")) != cJSON_IsTrue(cJSON_GetObjectItem(f, "on"))) bad("calibrated", "on differs");
+            }
+        } else if (cy && !cx) bad("calibrated", "missing");
         cJSON *sx = cJSON_GetObjectItem(x, "state"), *sy = cJSON_GetObjectItem(y, "state");
         if ((sx == NULL) != (sy == NULL)) { bad("state", "presence"); continue; }
         if (cJSON_GetArraySize(sx) != cJSON_GetArraySize(sy)) bad("state", "groups");
@@ -121,7 +131,7 @@ static void stream_check(arctag_t *h, cJSON *res) {
 
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "usage: %s MODEL_DIR reference.json [--int8] [--tol X] [--threads N]\n", argv[0]); return 2; }
-    arctag_options o; arctag_options_init(&o);
+    arctag_options o; arctag_options_init(&o); o.precision = ARCTAG_FP32;   /* fp32 unless --int8 (the library default is int8) */
     o.threads = 1;
     for (int i = 3; i < argc; i++) {
         if (!strcmp(argv[i], "--int8")) { o.precision = ARCTAG_INT8; soft_stream = 1; }

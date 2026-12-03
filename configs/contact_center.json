@@ -3,7 +3,7 @@
   "use_case": "Contact center: PII redaction, agent / customer roles, scam detection",
   "description": "Two-party calls with diarized words (spk on every word). Masks private PII in the transcript, reads agent / customer roles, intents, dialogue acts, sentiment and the scam / PII-request / escalation safety flags per utterance.",
   "model_dir": "../model",
-  "precision": "fp32",
+  "precision": "int8",
   "threads": 2,
   "mode": "streaming",
   "stream_ctx": 256,

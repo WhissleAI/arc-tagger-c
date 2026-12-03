@@ -20,7 +20,7 @@
 #include <windows.h>
 #endif
 
-#define ARCTAG_VERSION "0.5.0"
+#define ARCTAG_VERSION "0.6.0"
 #define NQ 10
 #define P_MAX 8
 #define NFEAT 8
@@ -41,6 +41,10 @@ static int starts_with(const char *s, const char *p) { return strncmp(s, p, strl
 typedef struct { char *name, *ui, *fine; int dom; double *thr[NQ]; unsigned char *valid[NQ]; double head_thr[MAX_FAM]; } profile_t;
 typedef struct { char *name, *out_t, *out_b; int ntags; char **tags; int use; } fam_t;
 typedef struct { char *ui; int ncue; int *ntok; char *(*tok)[3]; int *fine; int nfine; char **fines; } cues_t;   /* fine-domain lexicon cues */
+/* calibrated head feature: read-out q (or span-head family f, q = -1) column c, aggregated over the utterance's rows */
+enum { AGG_LAST, AGG_MAX };
+typedef struct { int q, f, c, agg; } cfeat_t;
+typedef struct { char *name; double *w; double b, thr; } chead_t;   /* p = sigmoid(b + sum_i w_i * logit(x_i)) */
 
 typedef struct {
     int nc[NQ]; char **cols[NQ];
@@ -55,6 +59,8 @@ typedef struct {
     int max_ctx, span_win;
     unsigned char *ev_skip[NQ];           /* event columns not displayed at T0 (hidden, or another display tier) */
     int ncues; cues_t *cues; int fine_min, fine_every; double fine_ratio;
+    int ncf; cfeat_t *cf;                 /* calibrated heads: features (aggregated read-out scores) ... */
+    int nch; chead_t *ch;                 /* ... and the logistic heads over their logits */
 } meta_t;
 
 /* ------------------------------------------------------------------ words / stream */
@@ -90,6 +96,7 @@ struct arctag {
     int fine_auto, fine_chk;
     unsigned char emit[N_EMIT]; int all_emit; char **tagpre; int ntagpre;
     int redact; unsigned char rpol[N_RCAT];  /* redact: 0 off, 1 on; rpol: 1 = mask */
+    double *cthr; int calib_feat;         /* calibrated heads: thresholds (meta + "calib_thr:NAME" overrides); emit raw features */
     int guard, cmd_ctx;                   /* guard layer: -1 = auto (on for the kids profile), 0 off, 1 on; command context */
     double kids_prof_min;                 /* guard: a model profanity span on an unlisted word needs this score */
     char err[512];
@@ -134,6 +141,44 @@ static int num_array(cJSON *a, double *o, int cap) {
 static int find_str(char **arr, int n, const char *s) {
     for (int i = 0; i < n; i++) if (!strcmp(arr[i], s)) return i;
     return -1;
+}
+
+/* "calibration": {"features": [{"src": "utt"|"span_in"|...|"head:FAMILY", "col": TAG, "agg": "last"|"max"}, ...],
+ *                 "heads": [{"name": N, "w": [...], "b": B, "thr": T}, ...]}  (absent = no calibrated heads) */
+static int load_calibration(arctag_t *h, cJSON *cal) {
+    meta_t *m = &h->m;
+    if (!cJSON_IsObject(cal)) return 0;
+    cJSON *fs = cJSON_GetObjectItem(cal, "features"), *hs = cJSON_GetObjectItem(cal, "heads");
+    int nf = cJSON_GetArraySize(fs), nh = cJSON_GetArraySize(hs);
+    if (!cJSON_IsArray(fs) || !cJSON_IsArray(hs) || nf <= 0) return 0;
+    m->cf = (cfeat_t *)calloc((size_t)nf, sizeof(cfeat_t));
+    for (cJSON *f = fs->child; f; f = f->next) {
+        cfeat_t *F = &m->cf[m->ncf];
+        const char *src = cJSON_GetStringValue(cJSON_GetObjectItem(f, "src")), *col = cJSON_GetStringValue(cJSON_GetObjectItem(f, "col"));
+        const char *agg = cJSON_GetStringValue(cJSON_GetObjectItem(f, "agg"));
+        if (!src || !col) { set_err(h, "meta: calibration feature %d needs src and col", m->ncf); return -1; }
+        F->q = -1; F->f = -1; F->c = -1; F->agg = agg && !strcmp(agg, "last") ? AGG_LAST : AGG_MAX;
+        if (!strncmp(src, "head:", 5)) {
+            for (int k = 0; k < m->nfam; k++) if (!strcmp(m->fam[k].name, src + 5)) { F->f = k; F->c = find_str(m->fam[k].tags, m->fam[k].ntags, col); }
+        } else {
+            for (int q = 0; q < NQ; q++) if (!strcmp(QN[q], src)) { F->q = q; F->c = find_str(m->cols[q], m->nc[q], col); }
+        }
+        if (F->c < 0) { set_err(h, "meta: calibration feature %s %s is not a model output", src, col); return -1; }
+        m->ncf++;
+    }
+    m->ch = (chead_t *)calloc((size_t)(nh > 0 ? nh : 1), sizeof(chead_t));
+    for (cJSON *x = hs->child; x; x = x->next) {
+        chead_t *H = &m->ch[m->nch];
+        const char *nm = cJSON_GetStringValue(cJSON_GetObjectItem(x, "name"));
+        cJSON *w = cJSON_GetObjectItem(x, "w");
+        if (!nm || cJSON_GetArraySize(w) != m->ncf) { set_err(h, "meta: calibration head %d needs a name and %d weights", m->nch, m->ncf); return -1; }
+        H->name = xstrdup(nm); H->w = (double *)calloc((size_t)m->ncf, sizeof(double));
+        num_array(w, H->w, m->ncf);
+        cJSON *b = cJSON_GetObjectItem(x, "b"), *t = cJSON_GetObjectItem(x, "thr");
+        H->b = cJSON_IsNumber(b) ? b->valuedouble : 0; H->thr = cJSON_IsNumber(t) ? t->valuedouble : 0.5;
+        m->nch++;
+    }
+    return 0;
 }
 
 static int load_meta(arctag_t *h, const char *path) {
@@ -255,6 +300,7 @@ static int load_meta(arctag_t *h, const char *path) {
     x = cJSON_GetObjectItem(j, "fine_min"); m->fine_min = cJSON_IsNumber(x) ? x->valueint : 4;
     x = cJSON_GetObjectItem(j, "fine_ratio"); m->fine_ratio = cJSON_IsNumber(x) ? x->valuedouble : 2.0;
     x = cJSON_GetObjectItem(j, "fine_every"); m->fine_every = cJSON_IsNumber(x) && x->valueint > 0 ? x->valueint : 25;
+    if (load_calibration(h, cJSON_GetObjectItem(j, "calibration"))) { cJSON_Delete(j); return -1; }
     cJSON_Delete(j);
     return 0;
 }
@@ -286,6 +332,8 @@ static void free_meta(meta_t *m) {
     free(m->prof);
     for (int i = 0; i < m->nalias; i++) free(m->alias_k[i]);
     free(m->alias_k); free(m->alias_v);
+    for (int i = 0; i < m->nch; i++) { free(m->ch[i].name); free(m->ch[i].w); }
+    free(m->ch); free(m->cf);
 }
 
 /* ------------------------------------------------------------------ kids / game profile
@@ -797,8 +845,44 @@ static void sort_by_p_desc(cJSON *arr) {                                  /* sta
 
 static int guard_active(const arctag_t *h) { return h->guard > 0 || (h->guard < 0 && !strcmp(h->m.prof[h->prof].ui, "kids")); }
 
-/* utterance read-outs at row j (window-relative) */
-static cJSON *readouts(const arctag_t *h, const run_t *r, int row, int spk_slot) {
+/* calibrated heads of the utterance on rows [r0, r1] (window-relative): {"NAME": {"p", "thr", "on"}, ...}; with the
+ * calib_features option also "features": the aggregated scores the heads read */
+static cJSON *calibrated(const arctag_t *h, const run_t *r, int r0, int r1) {
+    const meta_t *m = &h->m;
+    cJSON *o = cJSON_CreateObject();
+    if (r0 < 0) r0 = 0;
+    if (r0 > r1) r0 = r1;
+    double *x = (double *)malloc(sizeof(double) * (size_t)m->ncf);
+    for (int i = 0; i < m->ncf; i++) {
+        const cfeat_t *F = &m->cf[i];
+        int oi = F->q >= 0 ? h->qo[F->q] : out_index(h, m->fam[F->f].out_t);
+        float v = r->o[oi][(size_t)r1 * r->st[oi] + F->c];
+        if (F->agg == AGG_MAX)
+            for (int row = r0; row < r1; row++) { float p = r->o[oi][(size_t)row * r->st[oi] + F->c]; if (p > v) v = p; }
+        x[i] = v;
+    }
+    for (int k = 0; k < m->nch; k++) {
+        const chead_t *H = &m->ch[k];
+        double z = H->b;
+        for (int i = 0; i < m->ncf; i++) {
+            double p = x[i] < 1e-5 ? 1e-5 : x[i] > 1 - 1e-5 ? 1 - 1e-5 : x[i];
+            z += H->w[i] * log(p / (1 - p));
+        }
+        double p = 1.0 / (1.0 + exp(-z)), th = h->cthr ? h->cthr[k] : H->thr;
+        cJSON *e = cJSON_CreateObject();
+        cJSON_AddItemToObject(e, "p", jnum(p)); cJSON_AddItemToObject(e, "thr", jnum(th)); cJSON_AddBoolToObject(e, "on", p >= th);
+        cJSON_AddItemToObject(o, H->name, e);
+    }
+    if (h->calib_feat) {
+        cJSON *a = cJSON_AddArrayToObject(o, "features");
+        for (int i = 0; i < m->ncf; i++) cJSON_AddItemToArray(a, jnum(x[i]));
+    }
+    free(x);
+    return o;
+}
+
+/* utterance read-outs at row j (window-relative); row0 = the utterance's first row in the window (clipped) */
+static cJSON *readouts(const arctag_t *h, const run_t *r, int row, int spk_slot, int row0) {
     cJSON *ro = cJSON_CreateObject();
     cJSON *intent = top(h, r, Q_UTT, row, "intent.", 3, NULL, NULL, NULL);
     append_all(intent, top(h, r, Q_UTT, row, "discourse.intent.", 3, NULL, NULL, NULL));
@@ -816,6 +900,7 @@ static cJSON *readouts(const arctag_t *h, const run_t *r, int row, int spk_slot)
         if (cJSON_GetArraySize(s2) < 6 && jget(x, "p") >= 0.5 * jget(x, "thr")) cJSON_AddItemToArray(s2, cJSON_Duplicate(x, 1));
     cJSON_Delete(saf);
     cJSON_AddItemToObject(ro, "safety", s2);
+    if (h->m.nch) cJSON_AddItemToObject(ro, "calibrated", calibrated(h, r, row0, row));
     cJSON_AddItemToObject(ro, "emotion", top(h, r, Q_UTT, row, "affect.emotion.", 3, NULL, NULL, NULL));
     cJSON_AddItemToObject(ro, "arousal", top(h, r, Q_UTT, row, "affect.arousal.", 3, NULL, NULL, NULL));
     cJSON_AddItemToObject(ro, "valence", top(h, r, Q_UTT, row, "affect.valence.", 3, NULL, NULL, NULL));
@@ -1239,7 +1324,7 @@ static void filter_utt(const arctag_t *h, cJSON *u) {
     for (int i = 0; i < (int)(sizeof ek / sizeof ek[0]); i++) {
         const char *k = EMIT_N[ek[i]]; cJSON *x = cJSON_GetObjectItem(u, k);
         if (!x) continue;
-        if (!h->emit[ek[i]]) { cJSON_DeleteItemFromObject(u, k); continue; }
+        if (!h->emit[ek[i]]) { cJSON_DeleteItemFromObject(u, k); if (ek[i] == E_SAFETY) cJSON_DeleteItemFromObject(u, "calibrated"); continue; }
         if (ek[i] != E_STATE) { filter_list(h, x, "tag"); continue; }
         for (cJSON *g = x->child; g;) {
             cJSON *ng = g->next; filter_list(h, g, "tag");
@@ -1283,7 +1368,7 @@ static void set_model_path(arctag_t *h) {
 void arctag_options_init(arctag_options *o) {
     if (!o) return;
     memset(o, 0, sizeof *o);
-    o->size = sizeof *o; o->precision = ARCTAG_FP32; o->threads = 0; o->model_file = NULL; o->backend = ARCTAG_BACKEND_DEFAULT;
+    o->size = sizeof *o; o->precision = ARCTAG_INT8; o->threads = 0; o->model_file = NULL; o->backend = ARCTAG_BACKEND_DEFAULT;
 }
 
 static const char *backend_name(int b) { return b == ARCTAG_BACKEND_ONNXRUNTIME ? "onnxruntime" : "native"; }
@@ -1365,6 +1450,8 @@ arctag_t *arctag_create_ex(const char *model_dir, const arctag_options *opt, cha
     free(p);
     add_kids_profile(h, model_dir);
     h->guard = -1;
+    h->cthr = (double *)calloc((size_t)h->m.nch + 1, sizeof(double));
+    for (int k = 0; k < h->m.nch; k++) h->cthr[k] = h->m.ch[k].thr;
     p = path_join(model_dir, "tokenizer.json");
     h->tok = arctok_load(p, h->err, sizeof h->err); free(p);
     if (!h->tok) goto fail;
@@ -1373,7 +1460,7 @@ arctag_t *arctag_create_ex(const char *model_dir, const arctag_options *opt, cha
     for (int e = 0; e < N_EMIT; e++) h->emit[e] = 1;
     use_profile(h, h->base_prof);
     { const char *t = getenv("ARCTAG_THREADS"); h->threads = t ? atoi(t) : 0; }
-    { const char *t = getenv("ARCTAG_PRECISION"); h->precision = (t && !strcmp(t, "int8")) ? ARCTAG_INT8 : ARCTAG_FP32; }
+    { const char *t = getenv("ARCTAG_PRECISION"); h->precision = (t && !strcmp(t, "fp32")) ? ARCTAG_FP32 : ARCTAG_INT8; }
     if (opt && opt->size >= offsetof(arctag_options, precision) + sizeof opt->precision) h->precision = opt->precision == ARCTAG_INT8 ? ARCTAG_INT8 : ARCTAG_FP32;
     if (opt && opt->size >= offsetof(arctag_options, threads) + sizeof opt->threads && opt->threads > 0) h->threads = opt->threads;
     if (opt && opt->size >= offsetof(arctag_options, model_file) + sizeof opt->model_file && opt->model_file) h->model_file = xstrdup(opt->model_file);
@@ -1419,7 +1506,7 @@ void arctag_destroy(arctag_t *h) {
     for (int i = 0; i < h->nout; i++) free(h->out_names[i]);
     for (int q = 0; q < NQ; q++) free(h->thr[q]);
     for (int i = 0; i < h->nov; i++) free(h->ov[i].pat);
-    free(h->ov);
+    free(h->ov); free(h->cthr);
     for (int i = 0; i < h->ntagpre; i++) free(h->tagpre[i]);
     free(h->tagpre);
     if (h->m.prof) free_meta(&h->m);
@@ -1576,7 +1663,26 @@ int arctag_set_option(arctag_t *h, const char *key, const char *value) {
     }
     if (!strcmp(key, "redact")) return set_redact(h, value);
     if (!strncmp(key, "thr:", 4)) return set_threshold(h, key + 4, value);
-    if (!strcmp(key, "thr_reset")) { for (int i = 0; i < h->nov; i++) free(h->ov[i].pat); h->nov = 0; use_profile(h, h->prof); return 0; }
+    if (!strncmp(key, "calib_thr:", 10)) {                          /* threshold of a calibrated head; empty value = shipped */
+        int k = -1; for (int i = 0; i < h->m.nch; i++) if (!strcmp(h->m.ch[i].name, key + 10)) k = i;
+        if (k < 0) { set_err(h, "calib_thr: no calibrated head '%s'", key + 10); return -1; }
+        if (!*value) { h->cthr[k] = h->m.ch[k].thr; return 0; }
+        char *end; double v = strtod(value, &end);
+        if (end == value || *end || v < 0 || v > 1.01) { set_err(h, "calib_thr: value must be a number in 0..1.01"); return -1; }
+        h->cthr[k] = v; return 0;
+    }
+    if (!strcmp(key, "calib_features")) {
+        if (!strcmp(value, "on") || !strcmp(value, "1") || !strcmp(value, "true")) h->calib_feat = 1;
+        else if (!strcmp(value, "off") || !strcmp(value, "0") || !strcmp(value, "false") || !*value) h->calib_feat = 0;
+        else { set_err(h, "calib_features must be on or off"); return -1; }
+        return 0;
+    }
+    if (!strcmp(key, "thr_reset")) {
+        for (int i = 0; i < h->nov; i++) free(h->ov[i].pat);
+        h->nov = 0; use_profile(h, h->prof);
+        for (int k = 0; k < h->m.nch; k++) h->cthr[k] = h->m.ch[k].thr;
+        return 0;
+    }
     set_err(h, "unknown option '%s'", key);
     return -1;
 }
@@ -1620,7 +1726,9 @@ static int apply_config_obj(arctag_t *h, cJSON *j) {
             arctag_set_option(h, "thr_reset", "");
             for (cJSON *t = x->child; t && !rc; t = t->next) {
                 if (!cJSON_IsNumber(t)) { set_err(h, "config: threshold '%s' must be a number", t->string); return -1; }
-                snprintf(b, sizeof b, "%.17g", t->valuedouble); rc = set_threshold(h, t->string, b);
+                snprintf(b, sizeof b, "%.17g", t->valuedouble);
+                if (!strncmp(t->string, "calib:", 6)) { char key[300]; snprintf(key, sizeof key, "calib_thr:%s", t->string + 6); rc = arctag_set_option(h, key, b); }
+                else rc = set_threshold(h, t->string, b);
             }
         } else if (!strcmp(k, "redact")) {
             if (cJSON_IsString(x)) rc = set_redact(h, x->valuestring);
@@ -1658,6 +1766,7 @@ arctag_t *arctag_create_from_config(const char *model_dir, const char *config_pa
     arctag_options o; arctag_options_init(&o);
     const char *pr = S_(j, "precision");
     if (!strcmp(pr, "int8")) o.precision = ARCTAG_INT8;
+    else if (!strcmp(pr, "fp32")) o.precision = ARCTAG_FP32;
     cJSON *th = cJSON_GetObjectItem(j, "threads"); if (cJSON_IsNumber(th)) o.threads = th->valueint;
     const char *be = S_(j, "backend");
     if (*be) { int b = backend_of(be); if (b < 0) { if (err && errlen) snprintf(err, errlen, "config %s: backend must be native or onnxruntime", config_path); cJSON_Delete(j); return NULL; } o.backend = (arctag_backend_t)b; }
@@ -1720,6 +1829,8 @@ char *arctag_info(arctag_t *h) {
         else snprintf(k, sizeof k, "%s", h->ov[i].pat);
         cJSON_AddNumberToObject(ov, k, h->ov[i].v);
     }
+    cJSON *ca = cJSON_AddObjectToObject(o, "calibrated");
+    for (int k = 0; k < h->m.nch; k++) cJSON_AddNumberToObject(ca, h->m.ch[k].name, h->cthr[k]);
     return print_free(o);
 }
 
@@ -1835,7 +1946,7 @@ static char *tag_words_impl(arctag_t *h, word_t *ws, int n, unsigned char *us) {
                 cJSON *o = cJSON_CreateObject();
                 cJSON_AddNumberToObject(o, "start", a + c0); cJSON_AddNumberToObject(o, "end", i + c0);
                 char *t = join_words(ws, a + c0, i + c0); cJSON_AddStringToObject(o, "text", t); free(t);
-                add_readouts(o, readouts(h, &rr[k], i - 1, spk_slot_at(ws, c0, i + c0 - 1)));
+                add_readouts(o, readouts(h, &rr[k], i - 1, spk_slot_at(ws, c0, i + c0 - 1), a));
                 cJSON_AddItemToArray(utts, o);
                 a = i;
             }
@@ -1971,7 +2082,7 @@ char *arctag_poll(arctag_t *h) {
         cJSON_AddNumberToObject(o, "start", start); cJSON_AddNumberToObject(o, "end", end);
         char *t = join_words(h->words, start, end); cJSON_AddStringToObject(o, "text", t); free(t);
         cJSON_AddBoolToObject(o, "final", 1);
-        add_readouts(o, readouts(h, &r, end - 1 - s, spk_slot_at(h->words, 0, end - 1)));
+        add_readouts(o, readouts(h, &r, end - 1 - s, spk_slot_at(h->words, 0, end - 1), start - s));
         cJSON_AddItemToArray(utts, o);
     }
     h->np = 0;
@@ -2007,7 +2118,7 @@ char *arctag_poll(arctag_t *h) {
         cJSON *o = cJSON_CreateObject();
         cJSON_AddNumberToObject(o, "start", ustart); cJSON_AddNumberToObject(o, "end", n);
         cJSON_AddBoolToObject(o, "final", 0);
-        add_readouts(o, readouts(h, &r, W - 1, spk_slot_at(h->words, 0, n - 1)));
+        add_readouts(o, readouts(h, &r, W - 1, spk_slot_at(h->words, 0, n - 1), ustart - s));
         cJSON_AddItemToObject(res, "current", o);
     } else cJSON_AddNullToObject(res, "current");
     guard_result(h, res, h->words, a0, n);

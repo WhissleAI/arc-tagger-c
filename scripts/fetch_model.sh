@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# Download the C-library model files of Arc Tagger v0.4.1 (onnx/ folder of the public Hugging Face repo) into ./model (or $1).
+# Download the C-library model files of Arc Tagger v0.6.0 (onnx/ folder of the public Hugging Face repo) into ./model (or $1).
 #   scripts/fetch_model.sh [DEST_DIR]
 # Env:
 #   HF_REPO        default WhissleAI/arc-tagger
-#   HF_TOKEN       optional: sent when set (a private fork or mirror of the repo)
-#   HF_REVISION    default v0.4.1 (a tag, branch or commit of the model repo)
-#   ARCTAG_FETCH   fp32 | int8 | all (default all): which ONNX graphs to fetch
+#   HF_TOKEN       a Hugging Face token of an account that accepted the model repo terms (the repo is gated)
+#   HF_REVISION    default v0.6.0 (a tag, branch or commit of the model repo)
+#   ARCTAG_FETCH   int8 | fp32 | all (default int8, the released graph): which ONNX graphs to fetch
 #   ARCTAG_INT8_URL  optional URL of arctag_int8.onnx when it is not in the HF repo (e.g. a GitHub release asset;
 #                    a GitHub URL is fetched with $GITHUB_TOKEN when set)
-# The int8 graph is optional: if it can be found nowhere, the script says so and the fp32 files are still installed.
+# With ARCTAG_FETCH=all the int8 graph is optional: if it can be found nowhere, the script says so and the fp32 files are
+# still installed.
 set -euo pipefail
 REPO="${HF_REPO:-WhissleAI/arc-tagger}"
-REV="${HF_REVISION:-v0.4.1}"
-WHICH="${ARCTAG_FETCH:-all}"
+REV="${HF_REVISION:-v0.6.0}"
+WHICH="${ARCTAG_FETCH:-int8}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${1:-$ROOT/model}"
 case "$WHICH" in fp32|int8|all) ;; *) echo "ARCTAG_FETCH must be fp32, int8 or all" >&2; exit 2;; esac

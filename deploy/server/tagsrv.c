@@ -88,7 +88,7 @@ int tagsrv_init(const char* model_dir, char* err, size_t el) {
   snprintf(G.model_id, sizeof G.model_id, "%s", env_or("ARCTAG_MODEL_ID", "arc-tagger"));
   snprintf(G.domain, sizeof G.domain, "%s", env_or("ARCTAG_DOMAIN", "auto"));
   arctag_options_init(&G.opt);
-  G.opt.precision = !strcmp(env_or("ARCTAG_PRECISION", "fp32"), "int8") ? ARCTAG_INT8 : ARCTAG_FP32;
+  G.opt.precision = !strcmp(env_or("ARCTAG_PRECISION", "int8"), "fp32") ? ARCTAG_FP32 : ARCTAG_INT8;
   G.opt.backend = ARCTAG_BACKEND_NATIVE;
   G.opt.threads = 1;
   const char* cfg = getenv("ARCTAG_CONFIG");

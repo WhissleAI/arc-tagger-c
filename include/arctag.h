@@ -23,15 +23,15 @@ extern "C" {
 #endif
 
 #define ARCTAG_VERSION_MAJOR 0
-#define ARCTAG_VERSION_MINOR 5
+#define ARCTAG_VERSION_MINOR 6
 #define ARCTAG_VERSION_PATCH 0
 
 typedef struct arctag arctag_t;
 
 /* Model precision: which ONNX graph of the model directory is loaded. */
 typedef enum {
-    ARCTAG_FP32 = 0,   /* arctag.onnx (reference accuracy) */
-    ARCTAG_INT8 = 1    /* arctag_int8.onnx (int8 weights: smaller file, close to fp32; see docs/int8.md) */
+    ARCTAG_FP32 = 0,   /* arctag.onnx (fp32 weights: larger file; optional) */
+    ARCTAG_INT8 = 1    /* arctag_int8.onnx (int8 weights, the default since 0.6.0: the released and evaluated graph; see docs/int8.md) */
 } arctag_precision_t;
 
 /* What runs the model. Both read the same model files and give the same output (see README, "Backends"). */
@@ -45,7 +45,7 @@ typedef enum {
  * new fields are only ever appended, and `size` tells the library which ones the caller knows about. */
 typedef struct arctag_options {
     size_t size;                    /* = sizeof(arctag_options), set by arctag_options_init */
-    arctag_precision_t precision;   /* ARCTAG_FP32 (default) or ARCTAG_INT8 */
+    arctag_precision_t precision;   /* ARCTAG_INT8 (default, set by arctag_options_init) or ARCTAG_FP32 */
     int threads;                    /* ONNX Runtime intra-op threads; 0 = $ARCTAG_THREADS or the ORT default (native: always 1) */
     const char *model_file;         /* optional ONNX file (name inside model_dir, or a path) instead of the precision's default */
     arctag_backend_t backend;       /* ARCTAG_BACKEND_DEFAULT (native unless $ARCTAG_BACKEND says otherwise) */
@@ -54,7 +54,7 @@ typedef struct arctag_options {
 ARCTAG_API void arctag_options_init(arctag_options *opt);
 
 /* Load a model directory containing arctag.onnx (and/or arctag_int8.onnx), arctag_meta.json and tokenizer.json.
- * arctag_create uses fp32 unless $ARCTAG_PRECISION=int8, and the native backend unless $ARCTAG_BACKEND=onnxruntime.
+ * arctag_create uses int8 unless $ARCTAG_PRECISION=fp32, and the native backend unless $ARCTAG_BACKEND=onnxruntime.
  * Returns NULL on failure and writes a message into err. */
 ARCTAG_API arctag_t *arctag_create(const char *model_dir, char *err, size_t errlen);
 ARCTAG_API arctag_t *arctag_create_ex(const char *model_dir, const arctag_options *opt, char *err, size_t errlen);
@@ -97,7 +97,15 @@ ARCTAG_API int arctag_apply_config(arctag_t *h, const char *config_json);
  *   "thr:PATTERN" a threshold override: PATTERN = a tag, a prefix ending in '*', optionally "@readout"; "head:<family>"
  *                for the span-head families (entity.number entity.mention safety.pii safety.profanity safety.toxicity).
  *                A family wildcard ("safety.pii.*") also sets that family's span-head threshold. Value "" removes it.
- *   "thr_reset"  drop every threshold override
+ *   "thr_reset"  drop every threshold override (also the calib_thr overrides)
+ *   "calib_thr:NAME" the flag threshold of calibrated head NAME (a calibrated probability, 0..1.01); "" = the shipped one.
+ *                In a config file: "thresholds": {"calib:NAME": value}.
+ *   "calib_features" off (default) | on: also emit the head inputs as utterance "calibrated.features" (for refitting)
+ *
+ * Calibrated heads (0.6.0, when arctag_meta.json has a "calibration" block): every utterance read-out gets
+ * "calibrated": {"toxicity": {"p", "thr", "on"}, "jailbreak": {...}, "unsafe": {...}}. p is a calibrated probability: a
+ * logistic head over the utterance's safety scores, fitted on public development data (never the test sets), and "on" is
+ * p >= thr with a threshold chosen on the same development data. The section follows the "safety" emit flag.
  * Changing domain / asr resets the stream. */
 ARCTAG_API int arctag_set_option(arctag_t *h, const char *key, const char *value);
 

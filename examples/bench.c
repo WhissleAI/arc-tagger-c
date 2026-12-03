@@ -1,6 +1,6 @@
 /* bench: load time, streaming per-word latency, batch throughput and peak RSS of one backend and precision (one process per
  * variant, so the RSS is that variant's).
- *   bench [-m MODEL_DIR] [--int8] [--backend native|onnxruntime] [--model-file F] [-t THREADS] [-d DOMAIN] [-w WORDS]
+ *   bench [-m MODEL_DIR] [--fp32] [--backend native|onnxruntime] [--model-file F] [-t THREADS] [-d DOMAIN] [-w WORDS]
  *         [-r REPEATS] [--stream-ctx N] [--stream-state on|off] FILE...
  * Streaming: the words of the files are pushed one at a time (endpoint after . ? !) and arctag_poll is called after every
  * word; the latency of push+poll is recorded per word (first 32 warm-up words dropped), -w words in total (default 2000).
@@ -33,11 +33,12 @@ static double peak_rss_mb(void) {
 
 int main(int argc, char **argv) {
     const char *model = getenv("ARCTAG_MODEL_DIR"), *domain = NULL, *sctx = NULL, *backend = NULL, *mfile = NULL, *sstate = NULL;
-    int int8 = 0, threads = 1, nw = 2000, reps = 3;
+    int int8 = 1, threads = 1, nw = 2000, reps = 3;
     const char *files[64]; int nf = 0;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "-m") && i + 1 < argc) model = argv[++i];
         else if (!strcmp(argv[i], "--int8")) int8 = 1;
+        else if (!strcmp(argv[i], "--fp32")) int8 = 0;
         else if (!strcmp(argv[i], "-t") && i + 1 < argc) threads = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-d") && i + 1 < argc) domain = argv[++i];
         else if (!strcmp(argv[i], "-w") && i + 1 < argc) nw = atoi(argv[++i]);
@@ -47,7 +48,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--model-file") && i + 1 < argc) mfile = argv[++i];
         else if (!strcmp(argv[i], "--stream-state") && i + 1 < argc) sstate = argv[++i];
         else if (argv[i][0] == '-') {
-            fprintf(stderr, "usage: %s [-m MODEL_DIR] [--int8] [--backend native|onnxruntime] [--model-file F] [-t THREADS] [-d DOMAIN] [-w WORDS] [-r REPEATS] [--stream-ctx N] [--stream-state on|off] FILE...\n", argv[0]);
+            fprintf(stderr, "usage: %s [-m MODEL_DIR] [--fp32] [--backend native|onnxruntime] [--model-file F] [-t THREADS] [-d DOMAIN] [-w WORDS] [-r REPEATS] [--stream-ctx N] [--stream-state on|off] FILE...\n", argv[0]);
             return 2;
         }
         else if (nf < 64) files[nf++] = argv[i];

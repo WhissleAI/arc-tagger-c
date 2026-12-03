@@ -20,7 +20,7 @@ one-handle example; this is the production server.
 ## Quick start
 
 ```bash
-deploy/fetch_weights.sh                              # WhissleAI/arc-tagger @ v0.4.1 -> deploy/weights/arc-tagger
+deploy/fetch_weights.sh                              # WhissleAI/arc-tagger @ v0.6.0 -> deploy/weights/arc-tagger
 make -C deploy -j2                                   # deploy/build/arctag-serve
 ARCTAG_MODEL_DIR=deploy/weights/arc-tagger deploy/build/arctag-serve
 curl -s localhost:8080/v1/tags -H 'Content-Type: application/json' \
@@ -58,7 +58,7 @@ Each session has its own handle; an update computes only the new words.
 |---|---|---|
 | `PORT`, `HOST` | `8080`, `0.0.0.0` | |
 | `ARCTAG_MODEL_DIR` | first of `/opt/ml/model`, `/repository`, `/opt/arc/model`, `./model` (also their `onnx/` or `arc-tagger/`) | folder with `arctag_meta.json` |
-| `ARCTAG_PRECISION` | `fp32` | `int8`: 26 MB per handle, about 2x faster streaming ([int8.md](../docs/int8.md)) |
+| `ARCTAG_PRECISION` | `int8` | `fp32`: the optional fp32 graph (72 MB per handle, about 2x slower streaming; [int8.md](../docs/int8.md)) |
 | `ARCTAG_WORKERS` | 2 | handles for request / response calls |
 | `ARCTAG_MAX_STREAMS` | 16 | concurrent realtime sessions |
 | `ARCTAG_DOMAIN`, `ARCTAG_CONFIG` | `auto`, | default domain; a `configs/NAME.json` for every handle |
@@ -69,7 +69,7 @@ Each session has its own handle; an update computes only the new words.
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 -f deploy/Dockerfile --target runtime -t arc-tagger:0.1.0 .     # weights mounted
-deploy/fetch_weights.sh && docker buildx build --platform linux/amd64,linux/arm64 -f deploy/Dockerfile --target bundled -t arc-tagger:0.1.0-v0.4.1 .
+deploy/fetch_weights.sh && docker buildx build --platform linux/amd64,linux/arm64 -f deploy/Dockerfile --target bundled -t arc-tagger:0.1.0-v0.6.0 .
 ```
 
 - Runtime base: `gcr.io/distroless/cc-debian12:nonroot` (no shell, no package manager), uid 65532, read-only weights;

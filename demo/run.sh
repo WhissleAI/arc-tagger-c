@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Arc Tagger web demo in one command: builds the library (shared copy included), checks the model and the one Python package,
-# then serves http://localhost:8080 (extra arguments go to demo/server.py, e.g. --int8 or --port 9000).
+# then serves http://localhost:8080 (extra arguments go to demo/server.py, e.g. --fp32 or --port 9000).
 #   demo/run.sh                          (fetches the model into ./model the first time)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

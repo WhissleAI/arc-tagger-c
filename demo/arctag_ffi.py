@@ -15,7 +15,7 @@ FP32, INT8 = 0, 1
 
 
 class _Options(ctypes.Structure):
-    _fields_ = [("size", ctypes.c_size_t), ("precision", ctypes.c_int), ("threads", ctypes.c_int), ("model_file", ctypes.c_char_p)]
+    _fields_ = [("size", ctypes.c_size_t), ("precision", ctypes.c_int), ("threads", ctypes.c_int), ("model_file", ctypes.c_char_p), ("backend", ctypes.c_int)]   # = arctag_options (arctag_options_init writes every field)
 
 
 def lib_candidates(root):
@@ -81,7 +81,7 @@ class ArcError(RuntimeError):
 class Handle:
     """one arctag handle (one ONNX Runtime session, one word stream)"""
 
-    def __init__(self, lib, model_dir, precision="fp32", threads=0):
+    def __init__(self, lib, model_dir, precision="int8", threads=0):
         self.lib, self.L = lib, lib.L
         o = _Options()
         self.L.arctag_options_init(ctypes.byref(o))

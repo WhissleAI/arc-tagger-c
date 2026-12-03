@@ -1,6 +1,6 @@
 # The model: tags, decoding, parity
 
-Arc Tagger v0.4.1 has 284 tags across 10 read-outs (365 `tag@readout` columns); `arctag_meta.json` (`readouts`) lists
+Arc Tagger v0.6.0 (the v0.4.1 weights, with calibrated safety heads) has 284 tags across 10 read-outs (365 `tag@readout` columns); `arctag_meta.json` (`readouts`) lists
 every column. The model card is on [Hugging Face](https://huggingface.co/WhissleAI/arc-tagger).
 
 ## Tags

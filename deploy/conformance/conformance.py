@@ -68,7 +68,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(sys.argv[1], "python"))
 import arctag_ref as R
 model, cases_path, out = sys.argv[2], sys.argv[3], sys.argv[4]
-t = R.ArcTagger(model, precision=os.environ.get("ARCTAG_PRECISION", "fp32"))
+t = R.ArcTagger(model, precision=os.environ.get("ARCTAG_PRECISION", "int8"))
 res = []
 for c in json.load(open(cases_path)):
     res.append(t.tag_text(c["text"], c["domain"]))
