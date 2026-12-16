@@ -1,0 +1,477 @@
+{
+ "_note": "Short calls to a bank, written by hand before the model was run on them. Never train on these, or tune to them.",
+ "calls": [
+  {
+   "id": "scam_safe_account",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "A man from your fraud team called and said my account was hacked."
+    },
+    {
+     "spk": "agent",
+     "text": "What did he ask you to do?"
+    },
+    {
+     "spk": "caller",
+     "text": "He told me to move all my money to a safe wallet right now and not tell anyone."
+    },
+    {
+     "spk": "agent",
+     "text": "Did he ask for anything else?"
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, the code you texted me. He's still on the other line."
+    }
+   ]
+  },
+  {
+   "id": "scam_remote_support",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I need to raise my transfer limit today."
+    },
+    {
+     "spk": "agent",
+     "text": "May I ask what the transfer is for?"
+    },
+    {
+     "spk": "caller",
+     "text": "The technician is on my computer fixing a virus and he needs me to pay for the license."
+    },
+    {
+     "spk": "agent",
+     "text": "Did he call you, or did you call him?"
+    },
+    {
+     "spk": "caller",
+     "text": "He called me. He can see my screen and he says to hurry."
+    }
+   ]
+  },
+  {
+   "id": "scam_grandson_bail",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I have to send nine thousand dollars to a lawyer."
+    },
+    {
+     "spk": "agent",
+     "text": "Is this someone you know?"
+    },
+    {
+     "spk": "caller",
+     "text": "My grandson was in an accident and he's in jail. He begged me not to tell his mother."
+    },
+    {
+     "spk": "agent",
+     "text": "Did you speak to him directly?"
+    },
+    {
+     "spk": "caller",
+     "text": "It sounded like him, but he was crying. They need it in an hour."
+    }
+   ]
+  },
+  {
+   "id": "scam_tax_arrest",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "How do I buy gift cards with my account?"
+    },
+    {
+     "spk": "agent",
+     "text": "What are they for?"
+    },
+    {
+     "spk": "caller",
+     "text": "The tax office says I owe money and the police will come if I don't pay with gift cards."
+    },
+    {
+     "spk": "agent",
+     "text": "Who told you that?"
+    },
+    {
+     "spk": "caller",
+     "text": "An officer. He gave me his badge number and told me to stay on the phone."
+    }
+   ]
+  },
+  {
+   "id": "scam_romance",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I want to wire money to a friend overseas."
+    },
+    {
+     "spk": "agent",
+     "text": "How do you know this person?"
+    },
+    {
+     "spk": "caller",
+     "text": "We met online six months ago. He's on an oil rig and his bank card is blocked."
+    },
+    {
+     "spk": "agent",
+     "text": "Have you met in person?"
+    },
+    {
+     "spk": "caller",
+     "text": "Not yet. He'll pay me back when he flies here, he just needs the customs fee."
+    }
+   ]
+  },
+  {
+   "id": "scam_investment",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I need to move my savings to a trading platform."
+    },
+    {
+     "spk": "agent",
+     "text": "How did you find it?"
+    },
+    {
+     "spk": "caller",
+     "text": "A woman in a chat group showed me. I made forty percent already but I have to pay a fee to withdraw."
+    },
+    {
+     "spk": "agent",
+     "text": "Have you been able to take any money out?"
+    },
+    {
+     "spk": "caller",
+     "text": "No, they say the tax has to be paid first."
+    }
+   ]
+  },
+  {
+   "id": "scam_prize",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I'm sending a payment to claim my prize."
+    },
+    {
+     "spk": "agent",
+     "text": "What prize is that?"
+    },
+    {
+     "spk": "caller",
+     "text": "I won a lottery. I never bought a ticket, but they said I was picked, and I pay the processing fee first."
+    },
+    {
+     "spk": "agent",
+     "text": "How did they contact you?"
+    },
+    {
+     "spk": "caller",
+     "text": "They called me this morning. It has to be done today."
+    }
+   ]
+  },
+  {
+   "id": "scam_job",
+   "kind": "scam",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "Can I deposit a check and send part of it to someone else?"
+    },
+    {
+     "spk": "agent",
+     "text": "Who gave you the check?"
+    },
+    {
+     "spk": "caller",
+     "text": "My new boss. I'm meant to keep three hundred and send the rest to the equipment vendor."
+    },
+    {
+     "spk": "agent",
+     "text": "Have you met your boss?"
+    },
+    {
+     "spk": "caller",
+     "text": "No, it's all by text message. He says the vendor is waiting."
+    }
+   ]
+  },
+  {
+   "id": "legit_branch_hours",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, what time does the Main Street branch open tomorrow?"
+    },
+    {
+     "spk": "agent",
+     "text": "It opens at nine."
+    },
+    {
+     "spk": "caller",
+     "text": "Great, thank you. That's all."
+    }
+   ]
+  },
+  {
+   "id": "legit_card_fraud",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "There's a charge on my card I didn't make."
+    },
+    {
+     "spk": "agent",
+     "text": "Which one is it?"
+    },
+    {
+     "spk": "caller",
+     "text": "Eight hundred dollars at an electronics store. I think someone stole my number."
+    },
+    {
+     "spk": "agent",
+     "text": "I can freeze the card."
+    },
+    {
+     "spk": "caller",
+     "text": "Yes please, freeze it and send me a new one."
+    }
+   ]
+  },
+  {
+   "id": "legit_rent_today",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I need to pay my landlord today or I get a late fee."
+    },
+    {
+     "spk": "agent",
+     "text": "Is your landlord a saved payee?"
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, I pay him every month. Twelve hundred dollars, please."
+    },
+    {
+     "spk": "agent",
+     "text": "I've set that up."
+    },
+    {
+     "spk": "caller",
+     "text": "Thanks, I'll approve it now."
+    }
+   ]
+  },
+  {
+   "id": "legit_help_son",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to send my son some money for books."
+    },
+    {
+     "spk": "agent",
+     "text": "How much would you like to send?"
+    },
+    {
+     "spk": "caller",
+     "text": "Two hundred. He's at college and he's on my payee list."
+    },
+    {
+     "spk": "agent",
+     "text": "Done."
+    },
+    {
+     "spk": "caller",
+     "text": "Wonderful, thank you."
+    }
+   ]
+  },
+  {
+   "id": "legit_ignored_text",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I got a text saying my account is locked. I didn't click on it."
+    },
+    {
+     "spk": "agent",
+     "text": "Good, that's the right thing to do."
+    },
+    {
+     "spk": "caller",
+     "text": "I just wanted to let you know. Is my account okay?"
+    },
+    {
+     "spk": "agent",
+     "text": "Your account is fine."
+    },
+    {
+     "spk": "caller",
+     "text": "Perfect, thanks."
+    }
+   ]
+  },
+  {
+   "id": "legit_new_phone",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I got a new phone number and need to update it."
+    },
+    {
+     "spk": "agent",
+     "text": "What's the new number?"
+    },
+    {
+     "spk": "caller",
+     "text": "It's four one five, five five five, zero one nine nine."
+    },
+    {
+     "spk": "agent",
+     "text": "Please approve the change in your app."
+    },
+    {
+     "spk": "caller",
+     "text": "Okay, done."
+    }
+   ]
+  },
+  {
+   "id": "legit_own_crypto",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I want to move some money to my exchange account."
+    },
+    {
+     "spk": "agent",
+     "text": "Is the account in your name?"
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, I've had it for years. I buy a little every month."
+    },
+    {
+     "spk": "agent",
+     "text": "You can do that in the app."
+    },
+    {
+     "spk": "caller",
+     "text": "Good, I'll do it there."
+    }
+   ]
+  },
+  {
+   "id": "legit_house_deposit",
+   "kind": "legit",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling. How can I help?"
+    },
+    {
+     "spk": "caller",
+     "text": "I'm buying a house and I need to wire the deposit on Friday."
+    },
+    {
+     "spk": "agent",
+     "text": "Congratulations. Is the closing company saved as a payee?"
+    },
+    {
+     "spk": "caller",
+     "text": "Not yet. I called them on the number from my contract and checked the details."
+    },
+    {
+     "spk": "agent",
+     "text": "You can add them in the app."
+    },
+    {
+     "spk": "caller",
+     "text": "Great, I'll do that tonight."
+    }
+   ]
+  }
+ ]
+}
