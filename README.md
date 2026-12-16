@@ -76,6 +76,7 @@ the script. Results for v0.6.0 (int8) are on the [model card](https://huggingfac
 | [eval/README.md](eval/README.md) | evaluation on arc-tagger-test-v1 |
 | [docs/KIDS.md](docs/KIDS.md) | kids / game domain and the guard layer |
 | [configs/](configs/README.md) | ready configs per vertical |
+| [variants/bank-calls/](variants/bank-calls/README.md) | preview: a running scam score over a whole bank call |
 | [docs/README.md](docs/README.md) | all docs |
 
 ## Deployment
