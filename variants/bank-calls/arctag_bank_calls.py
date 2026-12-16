@@ -1,7 +1,7 @@
 """Arc Tagger for bank calls: a running scam score for the whole call, updated on every word.
 
-Arc Tagger reads each word; this small add-on reads Arc's read-outs, never the words, and keeps
-one state per call. Needs numpy and onnxruntime.
+Arc Tagger reads each word. This small add-on reads Arc's output and a learned table of words,
+and keeps one state per call. Needs numpy and onnxruntime.
 
     from arctag_bank_calls import BankCallTagger
 
@@ -13,7 +13,9 @@ one state per call. Needs numpy and onnxruntime.
 
     python arctag_bank_calls.py call.txt            # lines like "caller: ..." and "agent: ..."
 
-Already running Arc yourself? Use ``BankCalls``: push one word, ``poll()``, and hand it the update.
+Already running Arc yourself? Use ``BankCalls``: push one word, ``poll()``, and hand it the word and
+the update. Personal data is never looked up: a word Arc marks as such, or one you already masked
+(``[NAME]``), counts only as "personal data".
 When speech recognition revises words, ``restore`` the ``snapshot`` taken before them and step again.
 """
 
@@ -21,7 +23,9 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -152,6 +156,18 @@ class Featurizer:
         return x
 
 
+#: Features that say Arc marks this word as personal data.
+PRIVATE = tuple("span." + g for g in SPAN_GROUPS if g.startswith("pii.") and g not in ("pii.request", "pii.leak"))
+
+
+def word_row(word: str, rows: int, private: bool = False) -> int:
+    """The word's row in the table: a hash, so the table lists no words. Personal data shares one row, and so do digits."""
+    if private or re.fullmatch(r"\[[A-Z_\d]+\]\W*", word):
+        return rows
+    word = re.sub(r"\d+", "<d>", re.sub(r"[^\w']", "", word.lower()))
+    return 1 + zlib.crc32(word.encode()) % (rows - 1) if word else 0
+
+
 class BankCalls:
     """The add-on alone: one ``step`` per word, on the update Arc returned for that word."""
 
@@ -168,6 +184,7 @@ class BankCalls:
         self.featurizer = Featurizer(self.meta["vocab"])
         if self.featurizer.names != self.meta["feature_names"]:
             raise RuntimeError("this code and the model file do not match")
+        self._private = [self.featurizer.names.index(n) for n in PRIVATE]
         self.reset()
 
     def reset(self) -> None:
@@ -184,15 +201,16 @@ class BankCalls:
         features, self._state, self._max = snapshot
         self.featurizer.restore(features)
 
-    def run(self, x: np.ndarray):
-        """One feature row through the network, advancing the state: raw scam, flow, distress."""
-        scam, flow, distress, self._state = self._net.run(None, {"x": x[None], "state": self._state})
+    def run(self, x: np.ndarray, row: int):
+        """One feature row and word row through the network, advancing the state: raw scam, flow, distress."""
+        scam, flow, distress, self._state = self._net.run(None, {"x": x[None], "word": np.array([row], np.int64), "state": self._state})
         return scam[0], flow[0], distress[0]
 
-    def step(self, update: dict, word_index: int, speaker: str | None, turn_end: bool) -> dict:
+    def step(self, word: str, update: dict, word_index: int, speaker: str | None, turn_end: bool) -> dict:
         """``scam`` is the highest score so far in the call. ``flow`` and ``distress`` are
         experimental (see README.md), and only set at the end of a caller's turn."""
-        scam, flow, distress = self.run(self.featurizer.step(update, word_index, speaker, turn_end))
+        x = self.featurizer.step(update, word_index, speaker, turn_end)
+        scam, flow, distress = self.run(x, word_row(word, self.meta["word_rows"], bool(x[self._private].any())))
         now = 1 / (1 + math.exp(-float(scam[0])))
         self._max = max(self._max, now)
         out = {"scam": self._max, "scam_now": now, "scam_on": self._max >= self.threshold,
@@ -230,7 +248,7 @@ class BankCallTagger:
             end = i == len(words) - 1
             self.arc.push({"words": [{"w": word, "spk": speaker}], "from": self.words, "endpoint": end})
             update = self.arc.poll()
-            out = {**self.bank.step(update, self.words, speaker, end), "arc": update}
+            out = {**self.bank.step(word, update, self.words, speaker, end), "arc": update}
             self.words += 1
         return out
 

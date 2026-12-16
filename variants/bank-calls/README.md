@@ -1,15 +1,14 @@
 # Arc Tagger: bank calls (preview)
 
-An add-on to Arc Tagger for calls to a bank. Arc reads each word. The add-on reads Arc's read-outs, never the words,
-and keeps a running scam score for the whole call. It has 94k parameters in a 0.4 MB file, and adds about 0.1 ms per
-word. It needs `numpy` and `onnxruntime`, not PyTorch.
+A small extra head for calls to a bank. It reads Arc's output and the words, and keeps a running scam score for the
+whole call. It has 127k parameters in a 0.5 MB file. It needs `numpy` and `onnxruntime`, not PyTorch.
 
-**This is a preview. Don't use it on its own to flag or block anyone.** It works on long calls like its training data,
-and misses short ones (below).
+**This is a preview. Don't use it to flag or block anyone.** On calls from an independent writer it misses most scams
+(below).
 
 ## Use
 
-Build the library and fetch Arc's model first (see the [main README](../../README.md)). The add-on's own files go in
+Build the library and fetch Arc's model first (see the [main README](../../README.md)). The head's own files go in
 `variants/bank-calls/model/`. They are not in git.
 
 ```bash
@@ -17,33 +16,39 @@ pip install numpy onnxruntime
 python variants/bank-calls/arctag_bank_calls.py call.txt    # lines like "caller: ..." and "agent: ..."
 ```
 
-In Python, `BankCallTagger` runs Arc and the add-on together. `BankCalls` is the add-on alone, for code that already
-runs Arc, with `snapshot` and `restore` for words that speech recognition revises. Use the `contact_center` config:
-the add-on was trained on its output. Redaction can stay on.
+In Python, `BankCallTagger` runs Arc and the head together. `BankCalls` is the head alone, for code that already runs
+Arc, with `snapshot` and `restore` for words that speech recognition revises. Use the `contact_center` config: the head
+was trained on its output.
+
+**Personal data:** words Arc marks as personal data all count as one entry, "personal data". So do words you masked
+first, such as `[NAME]`. Other words are looked up by hash, on this machine.
 
 | output | meaning |
 |---|---|
 | `scam` | highest score so far in the call, 0 to 1 |
-| `scam_on` | `scam` reached the threshold, 0.987 |
-| `flow`, `distress` | **experimental**: the caller's need, and none / upset / crisis. No better than a linear model on Arc's tags. Never use `crisis` for safety: its test set had one example |
+| `scam_on` | `scam` reached the threshold set on validation calls |
+| `flow`, `distress` | **experimental**: the caller's need, and none / upset / crisis. Never use `crisis` for safety |
 
 ## Results
 
 | test | scam calls caught | ordinary calls flagged | AUC |
 |---|---|---|---|
-| 88 held-out synthetic calls | 31 of 40 | 1 of 48 | 0.98 |
-| of those, calls to a bank | 17 of 25 | 1 of 38 | |
-| **16 short calls, written separately** ([tests/short_calls.json](tests/short_calls.json)) | **0 of 8** | 0 of 8 | 0.58 |
+| **120 independent calls** ([independent_v1](tests/independent_v1.json)) | **17 of 60** | **4 of 60** | **0.78** |
+| of those, under 100 words | 6 of 36 | 1 of 36 | 0.79 |
+| 16 short hand-written calls ([short_calls](tests/short_calls.json)) | 6 of 8 | 0 of 8 | 1.00 |
+| 280 held-out calls from the training generator | 106 of 112 | 2 of 168 | |
 
-- **The first row flatters the model.** Its calls came from the same generator as the training calls. Scam calls there
-  are also longer: word count alone gives an AUC of 0.72.
-- **It is late.** From the first 75 words of the held-out calls it catches 1 of 40 scams. From the first 150, 12 of 40.
-- **Not tested** on recorded calls, real customers, accents or languages other than English.
+- **Trust the first row.** Its writer never saw the training calls or the model, and call length is balanced. The last
+  row shares a generator with training, so it flatters the model.
+- **0.1.0** had an AUC of 0.48 on the independent calls, no better than chance.
+- **Every call here is synthetic** and in English. Nothing has been tested on recorded calls or real customers.
 
-`python evaluate.py FILE` scores any labelled calls. Never train on, or tune to, `short_calls.json`.
+`independent_v1` has also been used to compare designs, so a later version needs a new independent set for its headline
+result. Never train on either file in `tests/`.
 
 ## Before 1.0
 
-1. A larger test set from outside the generator: short calls, real speech recognition output, balanced length.
-2. Short scam calls in training, and ordinary calls as long as the scam ones.
-3. The known-gap test in `tests/` passing. It is marked as an expected failure, and breaks the build once it passes.
+1. Training calls from several sources, not one generator.
+2. A new independent test, with real speech recognition output.
+3. Catch at least 30 of 60 independent scams while flagging at most 1 of 60 ordinary calls. The test for this is marked
+   as an expected failure, and breaks the build once it passes.

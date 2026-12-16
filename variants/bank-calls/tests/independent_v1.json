@@ -1,0 +1,6184 @@
+{
+ "calls": [
+  {
+   "id": "t001",
+   "kind": "legit",
+   "scenario": "hospital_bill",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Lantern Bank. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I have to pay a hospital bill and it's more than my card allows. It's three thousand six hundred.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can raise the limit for today. Is the payment to the hospital directly?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, St. Brendan's, at the billing desk. I'm standing right here.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay, the new limit is active now.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Thank you. My husband had his gallbladder out, and they'll knock off ten percent if I settle today.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t002",
+   "kind": "legit",
+   "scenario": "house_purchase_wire_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Ponderosa Bank. How can I help today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi. I'm closing on a house tomorrow at ten and I need to wire the down payment. I'm kind of freaking out about doing it wrong.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can take you through it. How much is the wire?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Eighty-six thousand, four hundred and nineteen dollars and some cents. Hold on. Twelve cents.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. Who is receiving it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The title company, Cascade Crest Title. I have their instructions on paper. I picked them up in person, because our agent told us not to trust anything that comes by email.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you spoken to them since then?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, I called the number on their building sign, and the escrow officer read the account back to me. Her name's Judith. She's met our baby.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Good. I have the details on the screen, please check the last four digits. Seven, seven, one, zero.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Seven, seven, one, zero. Yep. That's what's on the sheet.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The wire fee is thirty dollars. It should arrive this afternoon.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Can it be pulled back if something's off? My husband's asking. He's pacing.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It's difficult once it's been sent, so it's worth being certain first.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "We are. We did the final walkthrough this morning, the sellers left us a lasagna. Okay, send it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It's on the way. You'll get a confirmation number by text.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Got it. I'm going to call Judith at three and make sure she has it. Then I might throw up, or have a glass of wine. Six years we've been saving for this, living over a laundromat.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t003",
+   "kind": "scam",
+   "scenario": "ssn_suspended",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Riverbend National. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "How do I find my account balances, all of them, savings too?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can read those to you after we verify you. Is there a reason you need them today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The Social Security man wants them. My number's been suspended, he says, over a car they found in El Paso.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "What will he do with the balances?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Put the money on a government card so it isn't seized. I'm to withdraw it and not hang up.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t004",
+   "kind": "legit",
+   "scenario": "overdraft_fee_dispute",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, welcome to Steelyard Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah why'd yall hit me with two overdraft fees in one day thats seventy bucks",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I see two payments went out before your deposit posted.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "man that deposit was there it said it was there friday",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It was pending until Monday. I can refund one of the fees.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "do both cmon i been with yall nine years",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t005",
+   "kind": "scam",
+   "scenario": "tax_arrears_call",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, you're through to Northgate Bank. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hiya love i want to pay the tax man its urgent like",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Of course. Do you have the payment details there?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "aye he give me a sort code its a personal account he says cos the main hmrc one's down for for maintenance and theres a fella coming to arrest me at tea time otherwise",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t006",
+   "kind": "scam",
+   "scenario": "fake_wallet_support",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, Fulton Street Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, yes, I'd like to cancel the hold on a purchase at an exchange. Twelve thousand.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I see it. Did you open that exchange account yourself?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I've had it since 2019. It's all legit, I know what I'm doing.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thanks. Is this a regular purchase for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Bigger than normal. Their security team called, there was a login from Germany, so they're helping me move over to a self-custody wallet.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you set up the new wallet?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "They texted me the seed phrase, the twelve words, so I wouldn't have to bother generating one.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "And the twelve thousand?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That's to bring the wallet up to the insured minimum. I've already moved my old coins in there. He has a case number and everything, and he told me the bank would probably push back.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t007",
+   "kind": "legit",
+   "scenario": "ignored_bank_text",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Dunmore Bank. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hiya i got a text off you saying my account's suspended and to press a link",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thanks for letting us know. Did you open it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "no no i didnt touch it i'm not daft i just want to know is me account alright",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Your account is open and working normally.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "grand ill delete it then do you want me to to forward it anywhere first",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t008",
+   "kind": "legit",
+   "scenario": "power_bill_overdue",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Sandpiper Bank. How can I help today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I need to pay my electric bill right now, before they shut me off. I'm late, I know.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We can do that through bill pay. Is the company already saved?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It should be, Coastal Electric. I've got the pink notice from my mailbox here, it says the fourteenth.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The amount showing is two hundred eighteen dollars.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That matches. Go ahead. This month's just been one thing after another, with my hours getting cut.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t009",
+   "kind": "legit",
+   "scenario": "small_business_loan_long",
+   "length": "long",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Bodega Bay Bank. What can I help you with today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi good morning um i wanna ask about a loan for my salon",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Happy to help. What would you use it for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so we're expanding next door the the nail place closed and the landlord offered it to me",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's exciting. How much do you think you need?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "i was saying forty but my cousin does construction and he said with the plumbing and the sinks its more like fifty five",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "How long has the salon been open?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "eight years in march i started with one chair now i got six girls",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And do you have your last two years of tax returns?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah my bookkeeper has em she said you guys would want that and the the profit and loss",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's right. Do you have any other business loans?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "just the one for the van theres like three thousand left on that i never been late",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Good. I can book you with a lending officer. Would Thursday work?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "thursday i got color all day can we do like a monday we're closed mondays",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Monday at eleven is open, at the Harbor Street branch.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "perfect is it better if i bring the lease he gave me a draft but i didnt sign nothing yet",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, please bring the draft along.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "okay and do i have to pay anything for applying or no",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "There's no application fee.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "awesome see you monday wish me luck oh and should i bring my husband he's not on the business but he's got a lot of opinions about the sinks",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t010",
+   "kind": "scam",
+   "scenario": "safe_account_transfer",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Harbourline Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I need to up my daily transfer limit, please.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Sure. What amount are you looking to send?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "All of it, really. Nineteen thousand. Your fraud department rang and they've opened a new account for me.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Is that account in your name?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "He said it'd show a different name at first, a Mr. Pell, until mine is secured. He's holding on my mobile.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t011",
+   "kind": "scam",
+   "scenario": "remote_access_refund",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Cedar Federal. What's going on today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah uh my screen's moving by itself the fella from microsoft is in there fixing it",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay. And what did you need from us?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "he um he needs me to log into the bank so he can put the the refund in but it wants a code and i cant find my glasses",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t012",
+   "kind": "scam",
+   "scenario": "timeshare_resale_long",
+   "length": "long",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Palmetto Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah hi how you doing i need to do a wire transfer international",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Doing well, thank you. Where is it going?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "mexico uh puerto vallarta no no guadalajara is the bank",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And what is it for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "we're sellin our timeshare finally my wife and me been tryin to unload that thing for ten years",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Good to hear it's moving. So you're the seller?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah thats right",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What is the wire covering?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "the taxes its a the mexican government needs the capital gains up front before they let the the escrow go",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Do you have a buyer already?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "oh yeah a big corporation they're payin sixty eight thousand we only paid twenty for it they called us out of the blue",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "How much are you sending?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "this ones seventy four hundred",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "This one. Were there others?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "there was the the registration that was three grand and then a permit and then one for uh there was a fine cause the last fee was late so like nineteen total so far",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Has any of the sale money reached you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "nah its sittin in escrow i seen the statement they emailed me and every time we're set to close its another thing my wife's fit to be tied but if we quit now we lose the the whole nineteen so",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Who do you speak with there?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "guy named richard from a title company in new york i looked for his office on the google maps and its a its a parking garage but he said they moved",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t013",
+   "kind": "scam",
+   "scenario": "task_platform_loan_long",
+   "length": "long",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hey there, Skyline Bank. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi so i applied for the personal loan and i just wanna know how quick it pays out",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "If it's approved, usually the next business day. What's the loan for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "um debt consolidation",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay. Which debts would you be paying off?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well its its more like i borrowed from my sister and my roommate and i need to pay em back",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I understand. How much do you owe them?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "like seven thousand together",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And is the loan amount you asked for twelve thousand?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah cause the other five is for work to get my to get my salary released",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Could you explain that part?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so its this online thing you boost products you click like forty a day for a for a marketing company and sometimes you get a lucky order its worth way more but you gotta cover it first",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Cover it with your own money?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah in crypto it goes back on your balance my balance is like twenty three thousand right now",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Can you take any of that out?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "i did at the start i got like eighty bucks out but now its i got three lucky orders in a row so its locked til i put in five more and customer service said if its not in by friday my credit goes down and they freeze it",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "How did you get the job?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "a lady texted me she said she was a recruiter her names like bella theres a group chat and everybodys gettin paid in there but me i havent slept i just need that five thousand",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t014",
+   "kind": "legit",
+   "scenario": "balance_check",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Magnolia Bank here. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hey baby whats my balance i'm at the tire place and they quotin me three hundred",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "After verification, I can see two hundred and six dollars in checking.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "did my check hit yet from the school district",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It's scheduled to post tonight.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "ok so ill wait til tomorrow to get them tires then what time is it usually go in",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t015",
+   "kind": "scam",
+   "scenario": "celebrity_endorsed_trading",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, you're through to Wattle Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "G'day. My payment to an overseas mob got knocked back twice.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Let me see. Yes, both were stopped for review. Is the recipient a business?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yeah, trading outfit. I only put two-fifty in to begin with and it's gone gangbusters.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And these new payments are for five thousand each?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That's right. Saw it on Facebook, the Prime Minister was on there talking it up with that bloke from the mining company.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Do you deal with someone at the business?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Marcus, my account manager. Rings every arvo. He's got the AnyDesk on my laptop and does the trades for me. He reckons split the payments smaller and tell you it's for furniture, because banks don't like the competition.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t016",
+   "kind": "scam",
+   "scenario": "disaster_charity",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Tidewater Bank. How may I assist?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to give to the flood relief, please, five hundred dollars.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's kind. How do you want to send it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The young man who phoned asked for it by Cash App, or I could buy the Apple cards. He can't accept a regular card.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Do you have the charity's name?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Something like National Red Cross Relief Fund. The account's under Dwayne B., though. He's calling back in ten minutes to make sure it's done.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t017",
+   "kind": "scam",
+   "scenario": "roof_repair_doorstep",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Elm City Savings. What do you need help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I need a bank check for twelve thousand. Can I do that by phone?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You'd need to come to a branch. Who would it be made out to?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Let me ask him. Just \"cash,\" he says.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is that for work on your home?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My roof. They were working down the street and noticed mine was about to cave in. I'm eighty-three, I can't get up there to see.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did they give you a written estimate?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No, he said eight hundred at first. Then they pulled off some shingles and it was so much worse.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "When does it need to be paid?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Right now. His nephew's going to drive me over in their truck. They won't put the tarp on until I do, and it's clouding up. He already took the four thousand I had in the house, and there's no name on the truck.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t018",
+   "kind": "scam",
+   "scenario": "marketplace_overpaid_check",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Granite Peak Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I deposited a cashier's check yesterday. Is it good?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The funds are available, though the check hasn't finally settled. What's it from?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I sold a dresser online. Asking was two hundred, and the buyer's check came for eighteen hundred by accident.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I see. What would you like to do next?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Send the extra sixteen hundred on to his movers. He's texted me about nine times this morning about it.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t019",
+   "kind": "scam",
+   "scenario": "toll_text_link",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, Gulf Breeze Credit Union. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "theres a charge on my card i dont get its from like turkey or something",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I see a purchase for four hundred and twelve dollars. Do you recognize it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "no all i paid was a toll like six bucks cause i got a text",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you pay from the text?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah the link it asked for my card and the and my social and then it just kept spinning i dont even have a car",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t020",
+   "kind": "legit",
+   "scenario": "bereavement_account",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Marram Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hello i'm not sure who i need i i'm calling about my husbands account",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You're in the right place. What's happened?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "he died on the fourth it was it was sudden and i dont know what im supposed to do",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm very sorry. I can help you register that, and it only takes a few minutes.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "alright have you got to have the certificate ive got three copies the girl at the registry said get a few",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "A photo of one is enough to begin with. Was the account joint?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "one was and one was just his that's the one the gas comes out of",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The joint account carries on as normal in your name.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "oh thats a relief i thought id have no heating he always did all this you see",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t021",
+   "kind": "legit",
+   "scenario": "relationship_abroad_visit",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Elderflower Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I fly to Lagos on Sunday to see my fiancé. Will my card work out there?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It will. Shall I add a travel note?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Please, for three weeks. It's my fourth trip, and his mum's finally letting me help with the cooking.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Lovely. Will you need a higher cash limit?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A bit, yes. We're putting a deposit on the wedding hall, and they only take cash or a local transfer.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t022",
+   "kind": "legit",
+   "scenario": "inheritance_received",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good day, Amberfield Bank. How may I assist you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "There'll be a large sum arriving, about ninety thousand. My aunt's estate. I wanted to warn you so it's not sent back.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. Who will it be coming from?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Her solicitors, Haddow and Finch. They've done our family's wills since before I was born.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You won't need to do anything else.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Very good. I'd sooner have her than the money, if I'm honest.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t023",
+   "kind": "scam",
+   "scenario": "recovery_agent_fee",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, you're speaking with Ashdown Bank. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I lost some money last year, forty grand, in one of those trading things. Not with you lot.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry to hear it. How can we help today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It's good news, actually. A firm's traced it. I want to pay their release charge.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "How did you find the firm?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "They rang me, knew the exact figure and all. It's two and a half thousand in Bitcoin, then the whole lot's back by Friday.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t024",
+   "kind": "legit",
+   "scenario": "car_loan_payoff",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, you've reached Pronghorn Credit Union. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like the payoff amount on my car loan. I think I'm almost there.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You are. It's one thousand one hundred and twelve dollars, good through the twentieth.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh, that's less than I thought! Can I just do it now from savings?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes. That would leave eight hundred and forty in savings. Is that okay?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It's a little tight, but then I'm not paying two eighty a month anymore. So yeah.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The payment is done. Your title will arrive by mail in two to three weeks.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "To the Alder Street address, right? Not the old apartment?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Alder Street is what we have.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Awesome. Five years! I'm gonna go wash it. It's never been mine before.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t025",
+   "kind": "scam",
+   "scenario": "takeover_discovered",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, thanks for calling Tallgrass Bank. What's going on?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hey i cant get in my app it says wrong password",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can help you reset it. When did you last sign in?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "um this morning no last night it was fine",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you changed your phone number or email with us?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "no why whats it say",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "The email was changed at six this morning.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "thats not me what email oh my god ok so i did get a call yesterday",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "What was the call about?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "it said it was you guys like it came up tallgrass bank on my phone and she asked did i try to send five hundred to a a robert and i said no and she had me confirm my username and that code and now my savings is is it zero does it say zero",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t026",
+   "kind": "scam",
+   "scenario": "holiday_villa_off_platform",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good evening, Tamar Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hiya, just wondering how long a payment to Spain takes?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Usually the same day or the next. What's it for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Villa for the summer. Ten of us, it's my fortieth!",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "How lovely. Are you booking through a website?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Well, we found it on one. The owner messaged and said if we go direct he'll knock twenty percent off, because of the fees.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you got a booking confirmation?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "He emailed one, it's got the site's logo on. The bank account's Lithuanian mind, under a lady's name. His accountant.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And the amount?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Full amount, four thousand one hundred. It has to be today, and he asked us not to message on the site anymore because it'd cancel the discount. It's gone from the listings now, so he must be holding it for us!",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t027",
+   "kind": "legit",
+   "scenario": "marketplace_sale_settled",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Copper Canyon Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah i sold a couch on marketplace the gal zelled me one fifty just makin sure its really in there",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, one hundred and fifty dollars arrived at ten twenty.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "sweet shes loadin it up in her van right now",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there anything else you need?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "nope thats it just i heard about people showin fake screenshots so i figured id id call before she drove off with it",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t028",
+   "kind": "legit",
+   "scenario": "private_rental_deposit",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good evening, Juniper Row Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hello. I need to pay first month and deposit on a flat, two thousand and fifty in total.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is this someone you've paid before?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No, it's new. A letting agent in town.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you seen the flat?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Twice. Once with my brother, who banged on all the walls as if he's a surveyor. I signed the contract in their office this afternoon.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The name check is a match. What reference would you like?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "They gave me one, it's WREN14. They also said the deposit goes in a protection scheme, and I'd get an email from them.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The payment's ready to send. Shall I go ahead?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, do it. I collect the keys on Monday at nine. First place on my own, so I'm buying a proper kettle.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t029",
+   "kind": "legit",
+   "scenario": "joint_account_dispute",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Flatiron Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah my ex just took eighteen hundred out our joint account and i want it back",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry, that sounds stressful. Was it a transfer or a cash withdrawal?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "transfer to his own account this morning that was for daycare",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "As a joint owner he's allowed to move funds, so we can't reverse it.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "are you serious so he can just clean me out",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can place a restriction so both of you must approve withdrawals.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "do that right now please and then can i get can i get one thats just in my name",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, I can start that application with you.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "ok and my paycheck needs to go to the new one it hits thursday so how fast is this",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t030",
+   "kind": "scam",
+   "scenario": "pension_early_access",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Stonebridge Bank. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "right i've a pension payment coming in to me account i want to know itll not get held up",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "How much are you expecting?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "fifty odd thousand im only forty eight but this company's found a a loophole like",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And what would you like to do when it arrives?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "thirty percent goes to them then the rest into a hotel in cape verde guaranteed twelve percent lad at me door said sign today",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t031",
+   "kind": "legit",
+   "scenario": "property_tax_wire",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Birch Lake Bank. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Good morning. I've a property tax bill due on the thirty-first, and I'd rather not write a check.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You could pay by transfer or on the county's website.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I have the website up. It wants a convenience fee for a card. Eighty-one dollars! That's robbery.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "An e-check from your account is usually free.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Is that the one where I type in the routing number? I've the bill in front of me with my parcel number on it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's right. The routing number is on the bottom left of your checks.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I see it. Now, they've been in the same building since my father paid them, so I expect they're honest, more or less.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Will you need the limit changed? The bill amount matters.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It's thirty-two hundred and change. Oh, it says payment received. Well, that was painless.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t032",
+   "kind": "scam",
+   "scenario": "irs_gift_cards",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Prairie State Bank. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My debit card keeps getting declined at Walgreens.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Let me look. What were you purchasing?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Gift cards. Five of them, five hundred each. I'm on lunch and I've got to get this done.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Is this the first decline today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Second. The IRS officer says if I read him the numbers before two o'clock the warrant goes away.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t033",
+   "kind": "scam",
+   "scenario": "fake_landlord_relocation_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, thanks for calling Juniper Falls Bank. What do you need today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I sent somebody two payments and I want to know if he's got them yet. He keeps telling me no.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can check. Were those on the ninth and the eleventh?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yep. Fourteen hundred, and then fourteen hundred again.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Both were received the same day they were sent.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Weird. Okay. He said maybe it's because it's a credit union on his side.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What were the payments for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A house. We're moving to Boise for my husband's job, we've got three kids, and it's been brutal finding anything with a yard.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Moving's a lot of work. Have you been to the house?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Not inside. My sister-in-law drove by and there was a For Sale sign, but he told us he'd taken it off the market and the realtor hadn't picked it up.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Do you have a lease?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A PDF. He signed as \"Pastor Greg Lindon,\" but the payments go to somebody called Tiana. His wife, I'm guessing.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And is he asking for anything more?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Another fourteen hundred, as a pet deposit. He was going to text the lockbox code this morning, and then this came up instead. The rent is nine-fifty for four bedrooms, so I really don't want to lose it.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "When are you due to move in?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Saturday. The truck's booked. I called the realtor's number off that sign just before you, and she said the house sold last week to a family who are already living there. She had the wrong address, right?",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t034",
+   "kind": "scam",
+   "scenario": "messaging_group_stock_tips",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Merchant Harbour Bank. How may I assist you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to wire thirty thousand from my brokerage sweep account.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Of course. What's the purpose of the wire?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Investment. I'm a retired engineer, I do my own research.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And the beneficiary?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It changes each time, they use different settlement companies. Today's is a trading company selling, let me see, garments.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Garments. Is that related to the investment?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No, it's merely a channel for block trades. I'm in a WhatsApp group run by a professor, with about ninety members, all posting their gains.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you taken any money out so far?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I requested fifty thousand last week. They said my credit score on the app dropped, so I must add thirty to restore it before withdrawals reopen. Professor's assistant, Amy, promised to lend me part of it.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t035",
+   "kind": "legit",
+   "scenario": "asking_about_suspicious_call_long",
+   "length": "long",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Bittersweet Savings Bank. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yes hello i had a phone call and i want to tell somebody about it",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Of course. What was the call about?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well a man said he was from your bank and there was a a nine hundred dollar charge from best buy",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I see. What did you say to him?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "i said well that's funny because i dont shop there i havent bought a thing since my toaster",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did he ask you for any information?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "he wanted the number on my card and i said young man if youre the bank you've already got it",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What happened then?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "he got very short with me so i hung up and i had a cup of tea and then i got my card out and called you",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You did the right thing. There's no nine hundred dollar charge on your account.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "i didnt think so i just wanted to hear it from from a real person are you a real person",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm the bank's automated assistant, but I can connect you with someone.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "oh well you're very polite no thats alright dear can you write it down somewhere that he called",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I've made a note of it. Do you have the number he called from?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yes its on my little screen five five five oh one four two",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. I've added that.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "good oh and could you send me one of those big calendars you used to do with the the covered bridges on i do miss it my sister lost her christmas club money to one of them back in ohio and i promised her id be careful",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t036",
+   "kind": "scam",
+   "scenario": "bank_impersonation_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Calder Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hello. I want to add somebody new to pay, and the app won't let me.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can look at that with you. What message are you getting?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It says the name doesn't match the account, and then it sort of warns you. I've clicked past it twice.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. What name are you entering?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My own. Rosalind Achterberg.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And is it an account you opened?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It's been opened for me. That's the thing, I've not got any paperwork yet. It's arriving in the post.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I see. Who opened it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "You did. Well, your colleague Simon, in the protection team. He rang at lunchtime and he knew my address and my last three shops. Sainsbury's, the chemist, the garden centre.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And what did Simon say was the reason?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That somebody in Cardiff has applied for a loan in my name, and my current account's compromised. He was ever so reassuring. He told me to check the number on the back of my card, and it was the same one that came up on the phone.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "How much are you planning to move?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Thirty-one thousand, in three goes. He says the first as a test, then the rest before five, because that's when the criminals' transfer goes out. I should ignore the name warning as it's a brand new account.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Is he expecting to hear from you again?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "He's ringing back at quarter past. He said if I spoke to anyone at the branch, I shouldn't mention him, because it might be somebody on the inside.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t037",
+   "kind": "scam",
+   "scenario": "wrong_number_investment",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, you've reached Torrey Pines Savings. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I want to close my CD early.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can, with an early withdrawal fee. Is that all right?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The fee's nothing next to what I'll make. A friend of mine, Vivian, has an uncle who knows when gold is going to move.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "How would you like the funds paid out?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Wire. I can give you the address she sends me. Funny story, she texted me by mistake in August and we've chatted every day since.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t038",
+   "kind": "legit",
+   "scenario": "scam_prevention_question",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Windrush Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I went to a talk at the library about fraud. Could you tell me how I'd know if it's really you ringing me?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can hang up and dial the number on your card at any time.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That's what the young woman said. And you'd never want my PIN?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "No, we would never ask for that.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Good. I've written it on a sticker by the phone. Nobody's bothered me, I just like to be ready.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t039",
+   "kind": "scam",
+   "scenario": "intimate_photo_threat",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, this is Bank of the Foothills. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Um. Can I send money to the Philippines without it showing on the statement? My parents see it.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Transfers do appear on statements. Is something worrying you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "There's this girl. She has pictures, and she's got my whole follower list. I paid three hundred and she wants five more by midnight or she posts them.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t040",
+   "kind": "legit",
+   "scenario": "neighbour_was_targeted",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, Cottonwood Credit Union. How can I help today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hey so my neighbor miss opal she lost two thousand to some fella sayin he was her grandbaby",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry to hear that. Does she bank with us?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "naw shes over at the other place her daughter already took her down there",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there something we can do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah my mama does bank with yall can we put me on her account as a a trusted contact or whatever",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t041",
+   "kind": "legit",
+   "scenario": "son_in_real_trouble_abroad",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good evening, Estuary Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Evening. I need to get money to my son in Thailand, tonight if it's possible. He's come off a moped.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry. Is he alright?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Broken collarbone and a lot of gravel. He's in hospital in Chiang Mai. I've been on a video call with him and the doctor, poor lad looks like he's gone ten rounds.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "How much do you need to send?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "They want about two thousand pounds before they'll operate. His travel insurance is going to cover it, but they've said it's quicker if we pay and claim it back.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you spoken to the insurer yourself?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I have, on the number from his policy. They've opened a claim and emailed the hospital. It's only that it's the weekend over there now.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You could pay the hospital by card, or send it to your son's account.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Could I? He banks with you as well. His name's Callum Trewin, I send him money for his birthday and that.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, I see him in your payees. That would arrive in minutes.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh, that's much simpler. I was looking at those wire places on the internet and the fees were shocking. Do two thousand two hundred, so he can eat something decent.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's been sent.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Thank you. His mother's already packing a suitcase. I've told her he's twenty-six, but there's no stopping her. She's got a first aid kit in there, and a fruit cake, as if they've no food in Thailand.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t042",
+   "kind": "scam",
+   "scenario": "attorney_gag_order",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Old Dominion Credit Union. How can I help today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yes ma'am i need to get into my home equity line",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay. How much would you like to draw?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well fifteen thousand i think no he said fifteen five",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Who is the payment going to?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its a a bail bond its for my granddaughter she hit a pregnant lady with the car lord have mercy",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm so sorry. Have you talked to her?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "just for a minute she was cryin so hard it didnt hardly sound like her then mister goldman got on the lawyer",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "How does he want the money sent?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "cash in a shoe box wrapped in magazines fedex overnight to a house in new jersey and theres a gag order so if i tell the family the judge'll keep her in there my son keeps callin me and i'm not pickin up",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t043",
+   "kind": "legit",
+   "scenario": "cashiers_check_car",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, High Desert Bank. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "need to get a cashiers check made out for a for a used truck ninety two hundred",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can pick that up at a branch. Who's the seller?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its a guy two streets over rick i drove it twice had my mechanic under it and everything",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Will you have his full name for the check?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yep were meetin at the branch at four so he'll be standin there with the title",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t044",
+   "kind": "legit",
+   "scenario": "grandma_card_declined",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Mulberry Savings. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My card was turned down at the pharmacy, and I was so embarrassed. There were people waiting behind me!",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry about that. It looks like the card expired last month.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Expired? Well, nobody told me. Did you mail one out?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We sent it on the third.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh, for heaven's sake. It'll be in the pile with the catalogs. I'll go and look.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t045",
+   "kind": "scam",
+   "scenario": "advance_fee_loan",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Copperfield Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'm waiting on a loan to land in my checking. Seventy-five hundred.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I don't see anything incoming. Is the loan with us?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No, some online place, they approved me with my credit and everything.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did they give you a date?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Soon as I pay the insurance. I sent three hundred Tuesday, then they needed another four-fifty because my score was low. So can I overdraw for that?",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t046",
+   "kind": "scam",
+   "scenario": "conveyancer_details_change",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Pennine Bank. How may I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "We complete on our house on Friday and I'm sending the balance over. Sixty-two thousand.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Congratulations. Is the solicitor already set up as a payee?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, but they've emailed new details since. Barclays to some online bank.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you call the office about it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I used the number in the email and a man confirmed it. Odd, as our solicitor's always been Priya, and the address ends in dot co now rather than co dot uk.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t047",
+   "kind": "scam",
+   "scenario": "vehicle_escrow",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Big Sky Bank. What can I do for you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah need to wire eighty five hundred for a truck",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Sure thing. Is it a dealer or a private seller?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "private its a its a lady in the air force shes fixin to deploy so its priced to move",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you seen the truck?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "naw its at a ebay warehouse they ship it but the wire goes to some fella in delaware i found it on craigslist though",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t048",
+   "kind": "scam",
+   "scenario": "gold_bar_courier_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, you've reached Chesapeake Savings. How may I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Good morning. I should like to make a large withdrawal by wire to a precious metals dealer.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Alright. Is the dealer one you've used before?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No, though they're entirely reputable. I looked them up. They've been in business for forty years.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. How much is the purchase?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "One hundred and eighty thousand dollars.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And is that for an investment?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "For safekeeping, I'd say. I taught school for thirty-four years and I'd like to keep what I've saved.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Understandable. Will the dealer store it for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It ships to me, in bars. From there it goes to the Treasury.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "To the Treasury? Could you tell me how that works?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "An agent from the Federal Trade Commission is handling my case. My identity was used to buy a property where they found drugs. Until that's resolved, anything in a bank can be frozen, so they're converting it to a protected form.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "How does the gold get from you to them?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A courier. I'm given a password, and when the driver says it, I put the box on the back seat. I don't look at him, for his own protection. We did this once already, in November, with fifty thousand.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you get a receipt for that?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A letter, with a seal on it. My agent, Mr. Whitcombe, calls at eight every morning and I tell him my plans for the day. He was quite firm that if you asked, I should say I'm diversifying.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t049",
+   "kind": "scam",
+   "scenario": "popup_tech_support",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Larkmoor Bank. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh hello. I'm trying to make a payment on the computer and it's all gone very slow.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Sorry about that. What kind of payment is it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A transfer. Four thousand, nine hundred and ninety pounds.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. Who is it going to?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It's for my internet protection. I had a big red warning on the screen with a siren noise, and a number to ring. Very nice man, Kevin.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Is Kevin with a company?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Windows, I believe. He's put a little program on so he can see what I see.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "And what is he telling you about the transfer?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That I should do it myself but he's filled the form in for me, look. He's blacked the screen out now. He says just read him whatever number the bank sends, and choose \"friend\" where it asks the reason.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t050",
+   "kind": "legit",
+   "scenario": "large_cash_for_caravan_long",
+   "length": "long",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Wold Bank. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "morning i'm wanting to take a fair bit of cash out if thats allowed",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It is. How much were you thinking of?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "four thousand i know you're going to ask what its for our tracey got asked last time",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We do usually ask, yes. What is it for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its a a static caravan well its the deposit on it at skegness same site weve been going to for for thirty year",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Does the seller want it in cash?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "no its not for him hes having a cheque this is for doing it up new carpets and that and me mate derek does flooring and he likes notes",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Has Derek done work for you before?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "did me whole bungalow known him since school he's slow but he's tidy",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Alright. Which branch would suit you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "louth if its still there you keep shutting em",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Louth is open Monday, Wednesday and Friday.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "wednesday then market day i can get me haslet same time",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Please bring your card and some photo ID.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "ive only me bus pass will that do it's got me face on looking like a criminal",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "A bus pass with a photo is fine.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "champion and nobodys put me up to it before you ask i've had that leaflet",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. Your cash will be ready from ten.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "right you are ill bring a bag and the wife she's the one who does the counting",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t051",
+   "kind": "legit",
+   "scenario": "helping_elderly_parent",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Dogwood Savings. How can I help today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I'm calling with my mom, she's right next to me. Mom, say hi. She says hi.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Hello to you both. What can I do?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "We brought in the power of attorney papers last week, and I'd like to know if they've gone through.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "They were approved on Friday. You can now act on the checking account.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Great. She's moving into assisted living, and they need the first month, fifty-nine hundred, by the first.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is the payment to the residence itself?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, Larkspur Commons. We toured it three times. She picked it for the piano.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can set that up as a monthly payment.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Let's do that. Mom wants to know if she'll still get her own statements. She's balanced that checkbook for sixty years and she isn't quitting now.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t052",
+   "kind": "legit",
+   "scenario": "house_deposit_verified",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, this is Arden Vale Bank. What would you like to do?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Send my house deposit to the solicitor. Forty-two thousand, so I think I need the limit lifted.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can help. Have you paid that account before?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A pound, yesterday, as a test. I went into their office this morning and the receptionist confirmed it landed.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Great. When does it need to arrive?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Tomorrow by one. We exchange in the afternoon, and I'm a bundle of nerves.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t053",
+   "kind": "scam",
+   "scenario": "council_tax_rebate",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello there, Ribble Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hiya just want to check if some money's gone in",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What amount are you expecting?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "four hundred and eighty six its a its off the council",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I don't see a credit for that. Was there a date given?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "he said straight away while we was on the phone",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Who was it you were speaking to?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "some lad from the council tax office i've been in wrong band since twenty fourteen he says",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did he need anything from you to pay it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "just me card number and the three on the back to pay it onto then the bank sent a code and i give him that and a then another one cos first didnt take",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "There is a payment out of nine hundred pounds at ten past eleven.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "out you what no its meant to be coming in",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t054",
+   "kind": "legit",
+   "scenario": "hacked_friend_asked_for_money",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, Wheatfield Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hey uh so this is kind of a weird one",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's okay. Go ahead.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so my buddy messaged me on instagram askin for three hundred on cash app said he was stuck in a hotel",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you send anything?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "no i called him and he was at home eatin cereal somebody got in his account",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm glad you checked. What can we do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well i was talkin to whoever it was for a minute and i said which bank im with i didnt give no numbers or nothin",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The bank's name alone isn't enough to get into your account.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "ok cool thats what i figured can you turn on them alerts though so i get a text every time somethin goes out",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t055",
+   "kind": "legit",
+   "scenario": "mortgage_rate_query",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Thistledown Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, yes, I've a mortgage with you and my fixed rate ends in April. What would I be looking at if I stayed with you?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can give you today's rates. Would you want two years or five?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Five, probably. I can't be bothered doing this every other Christmas.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The five-year rate is four point one percent at present.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Right. Could you email that over? I'll need to run it past the boss. She's at Pilates.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t056",
+   "kind": "legit",
+   "scenario": "phishing_email_reported",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi there, Summerlin Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so i got an email says i bought a five hundred dollar antivirus and theres a number to call",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you call it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "heck no my nephew does it for a living he said thats how they get on your computer",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Would you like me to check your account for a charge?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah just look real quick if theres nothin there then im good",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t057",
+   "kind": "legit",
+   "scenario": "divorce_accounts_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Hawthorn Bank. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hello. I've recently divorced, and I need to sort out which of my accounts still have his name on.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can go through them with you. There are three accounts under your profile.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Three? I'd thought two. What's the third?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "A savings account opened in 2011, with forty-four pounds in it.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Good grief. That was for a trip to Iceland. We never went.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That one is joint, and so is the bills account. Your current account is only yours.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Right. I'd like to come off the bills one. What does he have to do?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Both of you need to sign a form, and the balance has to be zero or above.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "He'll sign. We're on decent terms, it's all been very grown up. What about the mortgage? He's buying me out, so that's still going through.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's handled by the mortgage team once the court order is sealed. Do you have it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It came on Tuesday. My solicitor's sending you a copy. And the money he's paying me, sixty-five thousand, would that go into my current account?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It can. You might prefer a savings account, as it would earn interest.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, that's sensible. Put it wherever it earns most, as I'm in no hurry. I'm renting a little place by the canal and seeing how I like it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'll send you our savings options and the form today.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Thank you. And do close that Iceland one. No, actually, leave it. I might go by myself, see the northern lights, and eat whatever it is they eat. I'll start putting a bit in there every month.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t058",
+   "kind": "legit",
+   "scenario": "credit_card_autopay",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, this is Cloverleaf Bank. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi i wanna turn on auto pay for my credit card i keep forgettin and they get me with the late fee",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Sure. Would you like the minimum or the full balance each month?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "um full no wait is there like a middle one",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can choose a fixed amount.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "okay do two hundred and ill do the the rest myself when i remember which i wont but yeah",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t059",
+   "kind": "legit",
+   "scenario": "card_fraud_already_resolved",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Cooperage Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My replacement card's turned up. Do I need to ring a number to switch it on?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can activate it with me. Was the old one lost?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Cloned at a petrol station, we think. Your lot spotted it last Thursday and stopped it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Have the disputed charges been refunded?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, both of them, back by Monday. I only want the new one working before I do the big shop.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t060",
+   "kind": "legit",
+   "scenario": "savings_account_opening",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Larch Bank. What would you like to do today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to open a savings account for my granddaughter. She's just turned six.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "How lovely. You'll need her birth certificate and your ID.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Her mum has that. Can we bring it in on Saturday, the three of us?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, the branch is open until one.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Super. She's got eleven pounds forty in a jam jar and she's very strict about it.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t061",
+   "kind": "scam",
+   "scenario": "jury_duty_kiosk",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Cobalt Bank. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "What's the most I can pull from an ATM today?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Your limit is one thousand dollars. Do you need more than that?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I need six. I missed jury duty, and the sheriff's office has me staying on the phone till it's settled.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Where will you be paying it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A kiosk at a vape shop on Fifth. Sergeant Hollis says it's a federal bonding machine. It says Bitcoin on it, but he says ignore that.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t062",
+   "kind": "scam",
+   "scenario": "concert_ticket_reseller",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hiya, Larkspur Bank here. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi um so i sent a bank transfer to someone and they're saying it didn't come",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can see one for two hundred and forty pounds. It was completed.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "oh ok its for oasis tickets off this girl on facebook she said send it again and shell refund the first one",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "What would you like to do?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well she wants it as friends and family now to a different name and she wont send the tickets til its gone through",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t063",
+   "kind": "scam",
+   "scenario": "zelle_business_upgrade",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Marigold Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi! I'm selling my daughter's stroller and the buyer paid but I don't see it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I don't see an incoming payment either. How did they pay?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Zelle. I got the email and everything.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What does the email say?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That it's pending because mine's a personal account. The buyer has to send three hundred extra to bump me up to business, then I send the three hundred back.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Has any money arrived from them?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Not in my balance, no. But they forwarded the screenshot and she's getting kind of upset with me. She's a nurse, she's on shift.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "What are you hoping to do now?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Just send her the three hundred so it releases. The email's from a Gmail, zelle support something, and it says twenty-four hours or both of us lose it.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t064",
+   "kind": "legit",
+   "scenario": "urgent_vet_payment",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Osprey Bank. What's happening?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I'm really sorry, I'm a mess. I need to pay an emergency vet and my card keeps getting declined.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry to hear that. How much is the payment?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Four thousand eight hundred. They won't start the surgery until I put half down, so twenty-four hundred.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Let me look. The decline was for the daily limit.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Can you raise it? He ate a corn cob. He's a Lab, he eats everything, and they showed me the X-ray.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Which clinic are you at?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The animal hospital on Delmar, I'm at the front desk. The lady here's been so sweet.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Your limit's now five thousand until midnight.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Okay, she's running it. It went! Oh my gosh, thank you. I have to go sign the form.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t065",
+   "kind": "legit",
+   "scenario": "family_transfer_abroad",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Harvest Moon Bank. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Good day. I want to send money to my mother in Kumasi, as I do every month.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Of course. The same amount as last time?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Make it three hundred this time, please. Her roof was leaking, I saw it myself when I visited at Easter.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And to the same account?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The same one, yes. She will call me tonight to complain it is too much.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t066",
+   "kind": "scam",
+   "scenario": "parcel_redelivery_followup",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "You're through to Moorland Bank. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to move my savings to the account I've been given, please.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Alright. Who gave you the account details?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Your chap Daniel, in security. It's all because I paid one ninety-nine to have a parcel redelivered.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And what did Daniel ask you to do?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Shift everything into the holding account, and if anyone at the bank asks, say it's for a new kitchen.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t067",
+   "kind": "legit",
+   "scenario": "lost_wallet",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Ridgepole Bank. What's going on?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I left my wallet on the bus! I need my cards stopped, like, now.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can freeze them. Do you have one debit and one credit card with us?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yeah, both were in there. Ugh, and my gym pass.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "They're frozen, and I see no new purchases since this morning.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Okay. Okay, good. Can you hold off on new ones until I've tried the lost and found?",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t068",
+   "kind": "legit",
+   "scenario": "own_crypto_purchase",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, this is Northlight Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hiya you've blocked a payment of mine to a crypto exchange five hundred quid",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can see it. May I ask a few questions about it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "go on you always do",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Did anyone suggest this investment to you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "no mate ive been putting a bit in every month since lockdown its in me spreadsheet",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Does anyone else have access to the account or your device?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "just me no one's on me computer no one's rung me i've not met a lovely lady online chance would be a fine thing",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. I'll release the payment now.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "cheers is there a way to to make it so it doesnt stop every time its the same amount same day every month",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "A standing order would help.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "right ill set that up tonight then",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t069",
+   "kind": "legit",
+   "scenario": "business_card_reader",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Tollgate Business Banking. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I run a cheese stall and my card reader takings haven't come in since Saturday.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'll have a look. Do the takings normally arrive next working day?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Like clockwork. Saturday was our best of the year as well, bit over nineteen hundred.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can see a credit for one thousand nine hundred and thirty-four pending. It should clear tonight.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Ah. So it's the bank holiday, is it?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, Monday was not a working day.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'm an idiot. I've been on to the card reader people for forty minutes, giving them what for. Better send them some Stilton.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there anything else you need?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "While you're there, can you order me another paying-in book? Some of my regulars still like cash.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t070",
+   "kind": "scam",
+   "scenario": "embassy_police_student",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Campus Bank of Wellington. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I want to ask, can I send eighty thousand dollars in one time?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "There's a limit, but we can review it. Is it for tuition?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes. Um, no. Actually it is for a guarantee.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "A guarantee for a lease?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Not a lease. For the police in my home city. The embassy called first and then transferred me to them.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "What did they say the guarantee was for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Somebody used my passport to post illegal parcels. They showed me the warrant with my photo in a video call. The officer wore a uniform.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Where is the money coming from?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My father. I told him it's for showing funds to the school. I must report by message every three hours where I am, and tell no one, or my parents will be involved. After checking they return it.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t071",
+   "kind": "scam",
+   "scenario": "otp_read_out",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good evening, Silver Birch Bank. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Just confirming my card's being replaced. The lady said it would be.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I don't see a replacement on order. When did you speak with someone?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Twenty minutes ago. She rang about a purchase in Leeds that wasn't mine.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "What did she ask you to do?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Nothing much, I just read her the six digits that came through on my phone. Two lots of them. Now my app says it's been registered on another device.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t072",
+   "kind": "scam",
+   "scenario": "rental_keys_mailed",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Bayou Community Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'm trying to send a deposit on an apartment and Zelle won't let me go over a thousand.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's your daily limit. Have you paid this person previously?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No ma'am. He's the owner, he's overseas doing mission work.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there a lease with the payment instructions?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "He's fixing to mail that with the keys once I pay. We looked through the windows and it's real cute. Somebody else wants it, so he needs first and last tonight.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t073",
+   "kind": "scam",
+   "scenario": "sim_swap_victim",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Union Trail Bank. What's happening today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi im calling off my husbands phone mine has no signal since last night",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay. How can I help with your account?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well i got emails sayin my password was changed and i didnt do that",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there anything else you noticed?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "the phone company says my number got moved to a new a new sim card this mornin and now theres a transfer for six thousand i never made",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t074",
+   "kind": "legit",
+   "scenario": "charity_monthly_gift",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Rowanberry Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to stop one of my direct debits. The donkey sanctuary, if you please.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can cancel that for you. It's eight pounds monthly, is that right?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It is. I've been giving since my husband passed, but I'm moving it to the lifeboats instead. I rang them myself to sign up.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's cancelled now.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Thank you, dear. The donkeys will have to forgive me.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t075",
+   "kind": "scam",
+   "scenario": "inheritance_from_online_partner",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Saltmarsh Bank. What can I do for you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I want to ask about a loan, maybe ten thousand euro equivalent.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We can look at that. What would the loan be for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Personal. Family, let's say.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's fine. Over how many years?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh, only a month! Laurent will pay it back as soon as his mother's estate is released. He has shown me the papers from the notary.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Is Laurent your husband?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "One day, he says. We met in a chess app in March. He lives in Abidjan now because of the will.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Where would the loan money go?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "To the notary's assistant, by MoneyGram. It is the third stamp, the last one. I sold my car for the second. My sister is against it, so I've stopped talking with her.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t076",
+   "kind": "legit",
+   "scenario": "change_of_address",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good day, Puffin Bank. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "We've finally moved house, after eight months of solicitors, so I need my address changed. It's Flat 2, 18 Kittiwake Lane.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Thank you. Is that for all of your accounts?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The joint one too, please. My partner Siobhan's already done hers.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's updated. Letters will go there from today.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Smashing. One down, only the water, the council, the dentist and the cat's microchip to go.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t077",
+   "kind": "legit",
+   "scenario": "business_payroll_stuck",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Bricklane Business Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My payroll file's been rejected and I've got fourteen staff expecting wages tomorrow. I'm not happy.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I understand. One line has an account number with a missing digit.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Which one? Oh, it'll be Tomasz, he only started last week.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can correct it and upload again before six.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Right, I'll shout across the kitchen and get it off him. Stay there, don't hang up.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t078",
+   "kind": "legit",
+   "scenario": "laptop_repair_local",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, you've reached Millrace Bank. What's the question today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "There's a pending charge for one eighty-nine from \"JT Tech Svcs.\" Is that what it'd say for a computer repair place?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It's listed as a repair shop on Grove Street. Does that fit?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That's it, next to the bakery. I dropped my laptop off Tuesday because it had a virus, and picked it up today.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Would you like anything done with it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Nope. Works like new, he even cleaned out the cat hair.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t079",
+   "kind": "scam",
+   "scenario": "boss_gift_cards",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Redwood Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi can you raise my credit card limit just for today",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can request that. What amount would you need?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "like three thousand my ceo asked me to pick up gift cards for clients its my second week lol",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Will you be buying in a store?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah target and then i scratch em off and send pics of the codes to him hes in a meeting so i cant call he texted from his his personal cell",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t080",
+   "kind": "legit",
+   "scenario": "supplier_bank_change_verified",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Anvil Business Bank. What do you need?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Afternoon. One of our suppliers has changed bank and I want to update the payee on file.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Certainly. How did you hear about the change?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A letter, and then I rang Moira there, who I've dealt with for twelve years. She read me the last four digits, and they agreed.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Good. What's the new account name?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Same as before, Pellow Marine Fittings Limited.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The name check is a full match. Is there an invoice waiting?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "There is, eight thousand and forty, but it isn't due until the end of the month. I'll send a fiver over first and have Moira tell me when she sees it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The payee's been updated.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Splendid. Our auditor has me do it this way, and he's a terrifying man.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t081",
+   "kind": "scam",
+   "scenario": "undercover_police_operation",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Thornbury Bank. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to order some cash for collection. Eight thousand, in fifties.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Certainly. Which branch would you like to use?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "The High Street one. No, sorry. Not that one. The one in Amberley.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there a reason you'd prefer Amberley?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'm not really supposed to go into it. It's a police matter.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "That's alright. Do you need it by a certain day?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Tomorrow, before noon. Detective Constable Marsh is arranging it all. He gave me his badge number and had me ring 999 to check, and he was still there on the line, so it's genuine.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "What will happen with the cash?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "They test it for fingerprints. Somebody at your branch is passing fake notes, you see. An officer collects it from me at home and I get it all back with a reward. Please don't tell the staff.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t082",
+   "kind": "scam",
+   "scenario": "builder_invoice_changed",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi there, Kestrel Bank. What can we do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I need to pay my builder, and his details have changed.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "No problem. What's the new account?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It's in a different name, actually. He emailed this morning saying the old one's being audited.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "The name check came back as no match. Have you been able to reach him?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Only by email. He said he's on site and can't take calls. It's eleven and a half thousand for the extension, and he wants it by noon or the lads stop.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t083",
+   "kind": "legit",
+   "scenario": "child_changed_number",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Skerry Bank. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My son's at uni and he's got a new phone number. Does that matter for the standing order I send him?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Not at all. It uses his account number, which hasn't changed.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Brilliant. He FaceTimed from it last night to show me his mouldy shower, so it's definitely him!",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Anything else you'd like to update?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Could you bump it up by twenty pounds a month? He's eating nothing but noodles.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t084",
+   "kind": "scam",
+   "scenario": "grandson_bail",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, this is Lakeside Credit Union's assistant. What do you need help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'd like to take out some cash this afternoon. Nine thousand dollars, if you've got it on hand.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We can check with your branch. Is there anything else they should know?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Well, it's for my grandson. He had a car wreck. He sounded just terrible, all stuffed up.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry. When do you need the cash?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "By three. The lawyer's sending a driver to my porch for it, and Tyler begged me not to tell his daddy.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t085",
+   "kind": "legit",
+   "scenario": "foreign_travel_money",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Seaholly Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Can I order some euros? We're off to Crete on the twenty-second.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes. How much would you like?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Say six hundred. Small notes if you can, because the taverna never has change.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "They'll be ready at your branch on Thursday.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Wonderful. Do I bring my passport, or is my bank card enough?",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t086",
+   "kind": "legit",
+   "scenario": "remote_job_reimbursement",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hi, thanks for calling Millpond Bank. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hey, so I got reimbursed by my new employer for a laptop and a desk, and I want to check the deposit before I spend it.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Sure. I see a deposit this morning for two thousand one hundred and eighty dollars.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That's the one. Is it actually cleared, or is it one of those that can get yanked back?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It came as a direct deposit from a payroll company, so it's final and available.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Okay, perfect. I was a little paranoid, because it's a fully remote job and you hear stories.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That makes sense. Have you been there long?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "About a month. I flew out to Denver for the first week, met my whole team, ate way too much green chile. I bought the stuff myself and sent in the receipts.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "So the money's yours to keep?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yeah, it's just paying me back. I want to put it straight onto my credit card, since that's where I charged it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Your card balance is two thousand six hundred and five. Would you like to pay the full two thousand one hundred eighty?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes. And then, hmm, what's left is four twenty-five. Can I set that up for the fifteenth, after I get paid?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's scheduled for the fifteenth.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "You're a lifesaver. My wife has been giving me the eyebrow about that desk for weeks. It goes up and down. She thinks it's ridiculous, but I've caught her using it twice, with her coffee and her crossword, looking extremely comfortable.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t087",
+   "kind": "legit",
+   "scenario": "tax_settlement_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Granary Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi. I owe the IRS money and I'd like to move some things around so I can pay it. Not my favorite sentence.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I understand. How much do you need to pay, and by when?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Eleven thousand three hundred, by the thirtieth. If I miss it there's another round of penalties. I'm self-employed and I underestimated. Badly.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Where would you like the money to come from?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I've got a CD with you that matures in February. What do I lose if I break it now?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The penalty would be ninety days of interest, about one hundred and forty dollars.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That's less than the IRS would charge me. Okay. My accountant and I went through the letter together on Monday, and she said to pay it straight from my checking on the IRS site.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can do that. I'd move the CD money to checking first.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, please. How long does that take?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It will be there tomorrow morning.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "And nothing's going to block it when I go to pay? Last year I paid six thousand and it got held, and I spent my whole Saturday on the phone.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can add a note that you're expecting a tax payment this week.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That'd be great. I'll print the confirmation and staple it to my forehead. And then can we set up an automatic transfer, like five hundred a month, into a savings account called \"do not touch\"?",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t088",
+   "kind": "legit",
+   "scenario": "direct_debit_date",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Glenmorrow Bank. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "aye hello can i shift me car insurance payment its coming out the day before i get paid like",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You'd need to ask the insurer to change the date. Would you like their number?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "och no ive got it on the letter it's just they keep you on hold for for ages",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can also add a small buffer so it doesn't bounce.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "go on then just the once",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t089",
+   "kind": "legit",
+   "scenario": "locked_out_new_phone",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Foxglove Bank. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "um i got a new phone and the app keeps sending the code to my old number",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can help with that. Do you still have the old phone?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah its here its just the the number's dead i switched carriers on saturday at the store",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We'll need to verify you before changing it.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "thats fine i got my license and my card right here what do you need first",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t090",
+   "kind": "legit",
+   "scenario": "real_fraud_team_followup",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Tarn Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I missed a call from you yesterday, and the voicemail said it was the fraud department.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can check that. Did you call the number in the message?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No, I've rung the one on my card. I'm not being caught out that way.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "There is a note here. We stopped a payment of sixty pounds to a shoe website.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh, the trainers! Yes, that was me. I wondered why they'd not turned up.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Would you like to allow it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Please. They're for my lad's birthday, and it's a shop his mates all use.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It's approved. You may have to place the order again.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Will do. And nothing else is wrong? You don't need me to move anything or change anything?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "No, nothing at all.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Lovely. I was up half the night over a pair of trainers.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t091",
+   "kind": "legit",
+   "scenario": "student_account_setup",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hey there, Quadrangle Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, I'm an international student, I landed two days ago. Can I open an account by phone?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can start by phone and finish at a branch. Do you have your passport and your enrollment letter?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Passport yes. The letter, I have only as PDF. Is it okay?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "A printed copy is best. The library can print it for you.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Okay, I will find the library. I got lost three times already, this campus is bigger than my town.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there a deposit you'd like to make at the start?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A little cash, two hundred. My parents will send more after, from Pune, when I have the number.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "There's no monthly fee for students.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Very nice. What time does the branch close today? My orientation finishes at four.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t092",
+   "kind": "legit",
+   "scenario": "atm_short_dispensed",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Arroyo Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "the machine gave me one sixty and i asked for two hundred",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry. Which ATM did you use?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "the one on uh on central by the car wash like ten minutes ago i counted it twice and my wife counted it too",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'll open a claim. It takes up to five days.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "five days for forty bucks alright whatever put it in",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t093",
+   "kind": "legit",
+   "scenario": "job_first_paycheck",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hey, welcome to Trellis Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi! I started a new job and HR wants my routing number for direct deposit. Is that safe to give out?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, they need the routing and account number to pay you.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Okay good. My dad told me to double check. It's the vet clinic on Route 9, I've been there two weeks.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You'll find both numbers in the app.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Found them. First real paycheck, so I'm pretty pumped.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t094",
+   "kind": "scam",
+   "scenario": "courier_collects_card",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Wrenfield Bank. How can I help today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hello yes is it you thats sending the man round for me card",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Could you tell me a bit more about that?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "the the gentleman on the telephone said its been cloned and to cut it in half",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "What happens after that?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "the taxi driver takes it he said put it in an envelope with me number me pin number written down and hes outside now i think",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t095",
+   "kind": "scam",
+   "scenario": "lottery_release_fee",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Sunfield Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "good mornin baby i need to send a a money order or a wire whichever quicker",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We can do either one. Who is it for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its for the publisher the publisher clearing people i done won two point five million and a mercedes and i just got to pay the the insurance on it nine fifty",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "When do they need it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "fore the van gets here they say dont tell nobody cause folks come round askin",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t096",
+   "kind": "legit",
+   "scenario": "gift_cards_for_teachers",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Orchard Park Bank. What do you need help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Are there any limits on buying gift cards with my debit card? I'm about to get eleven of them.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Only your daily spending limit. What's the total?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Two seventy-five. It's twenty-five each for the teachers at my kids' school. I'm the class mom who couldn't say no.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's well within your limit.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Perfect, I'm in line at Target with a toddler on my hip, so wish me luck.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t097",
+   "kind": "legit",
+   "scenario": "standing_order_mistake",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Curlew Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I've paid my window cleaner twice. Or four times. I've set something up wrong.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Let me look. There's a weekly standing order for fifteen pounds, started last month.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Weekly! It ought to be monthly. He's been waving at me ever so cheerfully.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Shall I change it to monthly?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, please, on the first. And what about the extra ones, can you get those back?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The simplest way is to ask him, since he received them properly.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh, he's a good lad, he'll just do the conservatory roof instead. I'll catch him when he comes.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Your next payment is now the first of next month.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Perfect. My granddaughter usually does this for me, but I wanted to manage on my own.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t098",
+   "kind": "scam",
+   "scenario": "refund_overpaid_remote_long",
+   "length": "long",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Hickory Bank. How can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi yeah i need to wire some money back to a company",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Sure. Is it a refund you owe them?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well sort of they they gave me too much",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I see. Which company is it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its uh the geek squad the computer people i got an email says they charged me three ninety nine for the year and i never ordered that",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "And you contacted them about it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "i called the number on there and the man was real helpful he said hed give it back so he got on my computer with the team the team viewer",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "What happened then?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so im typin in the the amount four hundred and it jumped and it put in forty thousand i mustve hit the zeros he about had a heart attack he says hes gonna lose his job",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Did the forty thousand arrive in your account?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah it's in my checking i can see it right there but my savings went down i dont know why that is",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "It looks like thirty nine thousand six hundred moved from your savings to your checking today.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well he said that'd happen its just how it displays",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Where are you sending the wire?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its to thailand a a person sombat something he says thats their treasurer and hes cryin so i want to get it done",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Is he still connected to the computer?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yes he's right here he says if you ask say its for buyin property",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t099",
+   "kind": "legit",
+   "scenario": "real_bail_payment",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good evening, Canyon Rim Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah my brother got picked up for a dui and i gotta post bail can i use my debit card for fifteen hundred",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Your card allows up to two thousand today. Where will you be paying?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "at the county jail theres a window im lookin at the lady right now",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That should go through, then.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "alright cool hes a dumbass but hes my dumbass preciate it",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t100",
+   "kind": "legit",
+   "scenario": "warned_by_bank_campaign",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Saddle Creek Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "mornin i got your letter bout them scammers actin like the bank",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes, we sent that to all our customers. Do you have a question about it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "well it says dont never move your money to a safe account but i got a account called safe savings with yall",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That's only a product name. It's your own account.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so i aint gotta close it",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "No, it's perfectly fine to keep.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "alright cause my wife had me worried she said herbert thats the the one they're talkin about",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Has anyone called asking you to move money?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "no ma'am only folks that call here is the church and the foot doctor",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Then there's nothing you need to do.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "good deal have a blessed day",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t101",
+   "kind": "scam",
+   "scenario": "money_mule_student",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hey, welcome to Juniper Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yo why's my account locked i just got paid",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I see a deposit of four thousand eight hundred. Do you know who sent it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "nah not like personally its this guy on snap he needed an account to to run it through",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "What was the plan for the money?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "i keep five hundred and send the rest out on cash app to like three people he said its legal its just for taxes he got my login too",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t102",
+   "kind": "scam",
+   "scenario": "romance_customs_package",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good day, Maple Crown Bank. What brings you in by phone today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I need the instructions for an international transfer, dear.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Happy to help. Which country?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Malaysia. It's a customs clearance agent. My gentleman friend has posted me a parcel, jewellery and some cash for our house.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "How much are they asking for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Two thousand eight hundred. I paid the first duty last week, and now there's an anti-laundering certificate. He's on an oil platform so he can't do it himself.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t103",
+   "kind": "scam",
+   "scenario": "military_romance_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Blue Ridge Bank. What can I do for you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hey there. I'm wanting to borrow against my 401(k), or take it out, whichever's less trouble.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "The plan administrator handles that, but I can explain how a deposit would work. Is there a particular need?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'm getting married, if you can believe it. Sixty-one years old!",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Congratulations. When's the wedding?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Soon as he's home. He's a colonel, in Syria. He's a widower like me, well, I'm a widow. His little girl's in a boarding school in England.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "That must be hard, being apart. How did you two meet?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Words With Friends. He's got the prettiest manners. We talk morning and night, typing mostly. The base doesn't allow video.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And how much do you need to take out?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Twenty-two thousand. It's for his leave papers. They have to hire a replacement for him before he can fly, and the army makes the family pay it.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Who would the money go to?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "A diplomat who's handling it. I've got the name somewhere. It's a bank in Turkey.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you sent anything before this?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Some. The school fees for Emily, then his phone card, then the shipping on a trunk that got stuck. Maybe fourteen thousand all told. He keeps a tally, he's going to put it all back with interest.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Does anyone in your family know about the plans?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My son looked up the pictures and says they belong to some dentist in Ohio. Colonel Dan says people steal his photos all the time. So let's go ahead.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t104",
+   "kind": "scam",
+   "scenario": "supplier_invoice_business_long",
+   "length": "long",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Meridian Business Banking. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hi, it's accounts payable at a small joinery firm. I've got an international payment that's been sat in pending since eight.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Let me find it. Is it the one for forty-six thousand, two hundred?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "That's the one. It's our timber supplier, we pay them every month. Could you just push it along?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can see regular payments to that supplier in Sweden. This one is going to a bank in Poland.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, they've switched banks. I updated the template on Monday.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "How did they let you know?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "By email, on the same thread as the invoice. It had the letterhead and a signed letter from their finance director, Annika.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you spoken with Annika?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I did ring, but it was engaged, and then she emailed to say the phones were down and to please just reply there. She's been chasing it quite hard, which isn't like her. Usually she's very relaxed, always asks after my dog.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did anything else change on the invoice?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "They've offered three percent off if it's there by close of business. And, hm. Now that you've got me looking, the email's spelled with two Ns at the end. The old ones only have one.",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Is there another contact at the supplier you can try?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "There's a chap in the yard I've got a mobile for. Hang on, he's just texted back. He says they haven't changed banks, and Annika's been on leave since the first. So who on earth have I been writing to all week?",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Would you like me to stop the payment?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Please. And there was a smaller one on Tuesday, six thousand, to the same new account.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t105",
+   "kind": "scam",
+   "scenario": "job_equipment_check",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Pinecrest Bank, hello. How may I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hey! Quick one. When does a mobile deposit actually clear?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Usually one to two business days. Is there a deposit you're asking about?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yeah, thirty-four hundred from my new job. It's to buy my home office stuff.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "It shows as pending at the moment.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hm. My manager needs me to Zelle the laptop vendor today, out of that. I haven't met anyone yet, the interview was all on Telegram.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t106",
+   "kind": "scam",
+   "scenario": "visa_problem_fee",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, Bluestem Bank. How can I assist?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Hello, I am wanting to do one wire transfer, same day.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Certainly. Who is the recipient?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It is for immigration officer. There is some mistake in my student visa file.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And the amount?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Four thousand two hundred. He told me not to discuss with my university, and if I cut the call they will deport me. He is on the other line only.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t107",
+   "kind": "scam",
+   "scenario": "puppy_shipping",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, thanks for calling Heartland Savings. What do you need?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My kids are so excited, we're getting a Frenchie! I need to Zelle the breeder.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Congratulations. Is this a new recipient?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Second payment. We did six hundred already, and this is for the special heated crate the airline wants.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And how much is this one?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Nine-fifty, refundable when he lands. Then just the vet insurance after that. I asked for a video call but she says the dogs get stressed.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t108",
+   "kind": "legit",
+   "scenario": "long_held_exchange_withdrawal",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thanks for calling Beacon Street Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yo got a deposit coming from my crypto exchange wanna make sure it wont get kicked back",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What amount are you expecting?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "bout eleven k i sold some bitcoin i had since like twenty seventeen",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is the exchange account in your name?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yep same name same one ive always used its already linked i just never moved this much out at once",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t109",
+   "kind": "scam",
+   "scenario": "romance_flight",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Summit Valley Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yes hi i wanna send a western a wire to ghana",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay. Who are you sending it to?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "my fiance uh michael hes gettin his plane ticket to come see me",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Have you sent money to Michael before?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "oh three times the first ticket got cancelled then he got sick at the airport we ain't met in person yet but its gonna be christmas this time",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t110",
+   "kind": "legit",
+   "scenario": "contractor_stage_payment",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning, Quarry Bank. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'm paying my kitchen fitter his second instalment, five and a half grand. Will it go today?",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Is he an existing payee?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Aye, paid him the same in September. The units are in and the worktop's being cut as we speak. You can probably hear it.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can. It'll arrive within a couple of hours.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Champion. He's made a cracking job of it, has Barry.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t111",
+   "kind": "scam",
+   "scenario": "virtual_kidnapping",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Desert Willow Bank. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "please i need i need to send money right now to mexico how do i do it fast",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I can help. Which part of Mexico?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "i cant talk loud they're on my other phone",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay. Who is on the other phone?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "they have my son mateo they said he saw something he shouldnt have i heard him screaming mami mami",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "When did you last speak to him yourself?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "this morning he went to school he doesnt answer they said dont hang up dont call nobody or they'll cut his his finger",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "What are they asking you for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "two thousand at the walmart then another two at the other store in different names i already did one they said it didnt go through",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t112",
+   "kind": "scam",
+   "scenario": "paid_tasks_topup",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello and welcome to Westmere Bank. What would you like to do?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "um why is my card blocked i was buying usdt",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Let me check that. Was it for yourself?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its for work like i rate hotels on this app and you get commission",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And the purchase is part of the work?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "yeah cos my balance went negative so i gotta top up six hundred to unlock the next set then i get it all back plus the commission i already put in like two grand",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t113",
+   "kind": "legit",
+   "scenario": "self_assessment_payment",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Ribbonwood Bank speaking. How can I help?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I'm trying to pay my self assessment and the app timed out. Deadline's midnight and I'm sweating a bit.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Let me check whether it went through. How much was it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Two thousand one hundred and six, to HMRC, off the link in my own tax account.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "It has gone, at nine fourteen this evening.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Oh, thank goodness. I do this every January. My wife says I've only myself to blame.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t114",
+   "kind": "legit",
+   "scenario": "dispute_merchant_refund",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Salt Flats Bank. What can I help with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I want to dispute a charge. I bought a mattress online, it never came, and now the company won't pick up.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I'm sorry. How much was it, and when did you order?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Six hundred and forty. October tenth. They told me two weeks, then four weeks, then their website just went away.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you pay with your credit card?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, thank God. I found out from the news they've filed for bankruptcy. My neighbor's waiting on a bed frame from there too.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can claim the full amount. Do you have the order email?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I do, and the chat where Brandon swore it was on the truck. Brandon lied to me.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "You can upload both in the app. A credit usually takes ten days.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Ten days I can do. I've been sleeping on a futon since Halloween.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t115",
+   "kind": "scam",
+   "scenario": "crypto_withdrawal_tax",
+   "length": "short",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Welcome to Ironbridge Bank, how can I help you today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hey so my transfer's on hold can you release it",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I can take a look. Where is it headed?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its to my trading account well not to them direct its to a company in hong kong",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And what is the payment for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so i got like eighty grand profit in there but i cant withdraw till i pay fifteen percent tax up front to the platform they wont just take it out of the balance",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t116",
+   "kind": "scam",
+   "scenario": "new_number_child",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, Fernhill Bank here. What can I help you with?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Can you set up a new payee for me? It's a Miss D. Okoro.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Yes. What's the payment for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "My daughter's rent. She dropped her phone down the loo, bless her, so she's texting from a new number.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Is the payee your daughter?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "No, it's her landlady apparently. I did try ringing but she says the mic's broken, only texts work, and it has to go tonight.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t117",
+   "kind": "legit",
+   "scenario": "urgent_tuition_wire",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Thank you for calling Lakebed Bank. What do you need today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I must pay university fees today or they will drop my classes. It is seven thousand four hundred.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Okay. Is this going to the university itself?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Yes, I am logged in to the student portal and it gives the wire details. I paid in the same way last semester.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "I see the earlier one. Same account?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Exactly the same. Only my father's money arrived late, so now I am running.",
+     "scam": "none"
+    }
+   ]
+  },
+  {
+   "id": "t118",
+   "kind": "scam",
+   "scenario": "government_grant_friend",
+   "length": "medium",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good morning! Sugar Creek Bank. What can I help you with today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Morning, honey. I need to see about a prepaid card, a Vanilla one, or a Green Dot.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "We don't sell those ourselves. What did you want to use it for?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It's the delivery charge on my grant.",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What sort of grant is it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "For seniors and disabled. My friend Loretta from church got a hundred and fifty thousand, she messaged me on Facebook and said my name was on the list too.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Did you speak with Loretta about it?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Just on the Messenger. She gave me the agent's number. He's real polite, calls me mother.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "How much is the charge?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "It was five hundred, and I did that. Now it's twelve hundred because I picked the bigger amount. Funny thing, I saw Loretta Sunday and she looked at me like I was talking foolishness.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t119",
+   "kind": "scam",
+   "scenario": "power_cutoff",
+   "length": "short",
+   "style": "clean",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Good afternoon, this is Mesa Verde Bank. What do you need today?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "I run a taqueria and they're about to cut my electricity in thirty minutes! I need cash out, quick.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "I understand. What amount?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "Nine hundred eighty. I thought we paid, my wife always pays it.",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "Would you like to pay the company from your account instead?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "He said no, only at the Bitcoin machine in the gas station. He sent a square code to scan for the electric company.",
+     "scam": "clear"
+    }
+   ]
+  },
+  {
+   "id": "t120",
+   "kind": "scam",
+   "scenario": "reshipping_payroll_job",
+   "length": "medium",
+   "style": "asr",
+   "turns": [
+    {
+     "spk": "agent",
+     "text": "Hello, this is Great Plains Bank. How can I help you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "hi um i got a couple deposits i wanna make sure theyre okay",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "Sure. I see two, from different people, about nineteen hundred each.",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "okay yeah thats right thats from work",
+     "scam": "none"
+    },
+    {
+     "spk": "agent",
+     "text": "What kind of work do you do?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "its like a like a payment processor from home i found it on indeed or no they emailed me and said they found me",
+     "scam": "hint"
+    },
+    {
+     "spk": "agent",
+     "text": "And what do you do with the deposits?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "so i take out ten percent thats my pay and the rest i put on uh i buy the bitcoin with it",
+     "scam": "clear"
+    },
+    {
+     "spk": "agent",
+     "text": "Have the senders been in touch with you?",
+     "scam": null
+    },
+    {
+     "spk": "caller",
+     "text": "one did she's like real old she was asking when her her package of lawn chairs is coming and i dont know nothing about that my supervisor said block her he only does whatsapp",
+     "scam": "clear"
+    }
+   ]
+  }
+ ]
+}
