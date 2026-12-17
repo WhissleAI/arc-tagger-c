@@ -57,6 +57,17 @@ From the public Hugging Face repo [`WhissleAI/arc-tagger`](https://huggingface.c
 | `arctag_meta.json` | read-out columns, thresholds, calibrated heads, decoding constants |
 | `tokenizer.json` | byte-level BPE tokenizer |
 
+### Choose a model
+
+| model | get it | load it |
+|---|---|---|
+| **standard** v0.6.0 | `./scripts/fetch_model.sh` (a Hugging Face token) | `-m model` |
+| **banking** 0.7.0-preview | `ARCTAG_KEY=... ./scripts/fetch_banking.sh` (a key from Whissle) | `-m models/banking` |
+
+Both work with this library, and you can keep both. The banking model has every standard tag, plus a running score
+that the customer is being scammed. Its files are in this repository's releases, encrypted.
+[docs/BANKING.md](docs/BANKING.md) has its use, results and limits.
+
 Use the files of model release v0.6.0 with this library; `fetch_model.sh` fetches that tag by default. Older releases
 load too, without the calibrated heads.
 
@@ -72,11 +83,12 @@ the script. Results for v0.6.0 (int8) are on the [model card](https://huggingfac
 |---|---|
 | [docs/USAGE.md](docs/USAGE.md) | tools, C API, options, configs, redaction, output JSON |
 | [docs/MODEL.md](docs/MODEL.md) | tags, how decoding works, limits, parity with the Python reference |
+| [docs/BANKING.md](docs/BANKING.md) | the banking model: key, use, results, limits |
 | [docs/int8.md](docs/int8.md) | int8 (default) vs fp32: accuracy, speed, memory |
 | [eval/README.md](eval/README.md) | evaluation on arc-tagger-test-v1 |
 | [docs/KIDS.md](docs/KIDS.md) | kids / game domain and the guard layer |
 | [configs/](configs/README.md) | ready configs per vertical |
-| [variants/bank-calls/](variants/bank-calls/README.md) | preview: a running scam score over a whole bank call |
+| [variants/bank-calls/](variants/bank-calls/README.md) | superseded by the banking model |
 | [docs/README.md](docs/README.md) | all docs |
 
 ## Deployment

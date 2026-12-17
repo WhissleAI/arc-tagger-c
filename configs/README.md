@@ -8,6 +8,7 @@ redaction, and batch or streaming. Load one with `-c FILE`, `arctag_create_from_
 |---|---|---|---|---|---|
 | [`voice_assistant`](voice_assistant.json) | assistants, voice commands | int8 / 2 | streaming, ctx 128 | assistant | jailbreak flag at 0.45 |
 | [`contact_center`](contact_center.json) | call centers, agent assist | int8 / 2 | streaming, ctx 256 | talk | scam, PII request, escalation lowered; PII and profanity masked |
+| [`bank_calls`](bank_calls.json) | calls to a bank, with the [banking model](../docs/BANKING.md) | int8 / 2 | streaming, ctx 256 | talk | `contact_center`, plus the running scam score in `state` |
 | [`trust_safety_gaming`](trust_safety_gaming.json) | chat moderation, gaming | int8 / 2 | streaming, ctx 128 | stream_chat | threat, child safety, self-harm lowered; profanity, toxicity, PII masked |
 | [`legal`](legal.json) | hearings, depositions | int8 / 4 | batch | court_trial (fine_auto) | objection / ruling events at 0.4 |
 | [`meetings`](meetings.json) | meeting notes | int8 / 4 | batch | meeting | decisions and action items lowered |
