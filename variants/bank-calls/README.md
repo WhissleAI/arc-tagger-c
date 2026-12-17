@@ -1,5 +1,8 @@
 # Arc Tagger: bank calls (preview)
 
+**Superseded by the [banking model](../../docs/BANKING.md), which has the score inside Arc Tagger.** On 200 new synthetic
+calls this head caught 8 of 100 scams and flagged 17 of 100 ordinary calls: no better than chance.
+
 A small extra head for calls to a bank. It reads Arc's output and the words, and keeps a running scam score for the
 whole call. It has 127k parameters in a 0.5 MB file. It needs `numpy` and `onnxruntime`, not PyTorch.
 

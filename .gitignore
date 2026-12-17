@@ -4,3 +4,4 @@ build-*/
 third_party/onnxruntime/
 *.part
 __pycache__/
+models/

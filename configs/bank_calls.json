@@ -1,0 +1,50 @@
+{
+  "name": "bank_calls",
+  "use_case": "Calls to a bank: contact center, plus a running scam score over the whole call",
+  "description": "The contact-center config for the banking model. After every word, `state` holds the evidence so far that the customer is being scammed (safety.scam_call) and the cues behind it (safety.scam_cue).",
+  "model_dir": "../models/banking",
+  "precision": "int8",
+  "threads": 2,
+  "mode": "streaming",
+  "stream_ctx": 256,
+  "domain": "talk",
+  "asr": "unknown",
+  "emit": [
+    "pii",
+    "entity",
+    "number",
+    "profanity",
+    "toxicity",
+    "events",
+    "intent",
+    "act",
+    "safety",
+    "emotion",
+    "valence",
+    "role",
+    "state"
+  ],
+  "tags": [],
+  "thresholds": {
+    "safety.scam.*": 0.4,
+    "safety.pii.request": 0.45,
+    "safety.threat.escalation": 0.4
+  },
+  "redact": {
+    "mode": "mask",
+    "policy": {
+      "phone": "mask",
+      "email": "mask",
+      "address": "mask",
+      "card": "mask",
+      "gov_id": "mask",
+      "dob": "mask",
+      "name": "mask",
+      "handle": "mask",
+      "contact": "tag",
+      "profanity": "mask",
+      "toxicity": "tag"
+    }
+  },
+  "_notes": "Put a speaker on every word, and use one stream per call: the score runs over the whole call. Read it when the customer finishes a turn, and keep the higher of the last two turns: giving a name and card dips it for one turn. With another model the two groups are absent. Roles (speaker.role.agent / customer) need speaker ids on the words. PII spans already use the recall-leaning span-head floor (0.3); the scam / PII-request / escalation flags are alerts, so they are lowered from the talk profile's 0.5-0.6 to lean to recall."
+}
