@@ -160,17 +160,21 @@ def run_words_batch(tg, words):
 
 def run_words_stream(tg, words):
     """push one final word at a time, poll after each word, endpoint at the end.
-    first[i] = span type shown on word i at the poll right after it arrived ("" = none); running[i] = top running intent."""
+    first[i] = span type shown on word i at the poll right after it arrived ("" = none); running[i] = top running intent.
+    first_all[i] = every span type shown on word i at that poll (sorted). A word can carry several types at once (e.g.
+    entity.mention.person and safety.pii.private_name), so the scorer picks the scored one from first_all; first keeps
+    the alphabetically first type, as before, so older runs read the same."""
     tg.reset()
     shown = []                                # current display: spans
-    first, running = [], []
+    first, first_all, running = [], [], []
     for i, w in enumerate(words):
         tg.push([{"w": w, "final": True}])
         up = tg.poll()
         a0 = up.get("a0", 0)
         shown = [s for s in shown if s[2] <= a0] + [[s["type"], s["start"], s["end"], round(s.get("score", 0.0), 6)] for s in up["spans"]]
         cov = [s[0] for s in shown if s[1] <= i < s[2]]
-        first.append(sorted(cov)[0] if cov else "")
+        first_all.append(sorted(set(cov)))
+        first.append(first_all[-1][0] if cov else "")
         cur = up.get("current") or {}
         ints = [x for x in (cur.get("intent") or []) if x["tag"].startswith("discourse.intent.")]
         running.append(ints[0]["tag"] if ints else "")
@@ -179,7 +183,7 @@ def run_words_stream(tg, words):
     a0 = up.get("a0", 0)
     shown = [s for s in shown if s[2] <= a0] + [[s["type"], s["start"], s["end"], round(s.get("score", 0.0), 6)] for s in up["spans"]]
     _, us = compact([], up.get("utterances") or [])
-    return shown, us, first, running
+    return shown, us, first, first_all, running
 
 
 def run_events(tg, events):
@@ -246,8 +250,9 @@ def cmd_run(a):
                             sp, us = run_words_batch(tg, payload)
                             rec[cname] = {"spans": sp, "utts": us}
                             if cname == "asr_style" and not a.no_stream:
-                                ssp, sus, first, running = run_words_stream(tg, payload)
-                                rec["stream_asr_style"] = {"spans": ssp, "utts": sus, "first": first, "running": running}
+                                ssp, sus, first, first_all, running = run_words_stream(tg, payload)
+                                rec["stream_asr_style"] = {"spans": ssp, "utts": sus, "first": first, "first_all": first_all,
+                                                           "running": running}
                         else:
                             ssp, sus, fw = run_events(tg, payload)
                             rec[cname] = {"spans": ssp, "utts": sus, "words": fw}
@@ -452,7 +457,10 @@ def score_run(run_dir, data):
                                     if a <= w < b:
                                         gl[k] = t
                             sc = set(g["scored_span_tags"])
-                            fl = [x if x in sc else "" for x in r[c]["first"]]
+                            if "first_all" in r[c]:    # the scored type among all types shown on the word
+                                fl = [next((x for x in xs if x in sc), "") for xs in r[c]["first_all"]]
+                            else:                      # runs saved before first_all existed: one type per word
+                                fl = [x if x in sc else "" for x in r[c]["first"]]
                             tp = sum(1 for x, y in zip(fl, gl) if x and x == y)
                             st.append((tp, sum(1 for x in fl if x) - tp, sum(1 for y in gl if y) - tp))
                             if s == "slurp" and r[c]["running"]:
